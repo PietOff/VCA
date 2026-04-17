@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VCA VOL — Complete Leerapp 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g9:#0a2e1f;--g8:#0f3d2e;--g7:#1a5c45;--g6:#1D9E75;--g4:#3ecf9a;--g1:#e1f5ee;--g0:#f0faf6;
+  --a8:#633806;--a6:#EF9F27;--a1:#FAEEDA;
+  --r8:#791F1F;--r6:#E24B4A;--r1:#FCEBEB;
+  --b8:#0C447C;--b6:#378ADD;--b1:#E6F1FB;
+  --p8:#3C3489;--p6:#534AB7;--p1:#EEEDFE;
+  --gray9:#1a1915;--gray7:#3d3c38;--gray5:#6b6a65;--gray3:#c8c7c0;--gray1:#f2f1ec;--gray0:#f8f7f3;
+  --rad:10px;--rad2:14px;
+  --font:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--gray0);color:var(--gray9);font-size:15px;line-height:1.6}
+
+/* NAV */
+.app-nav{background:var(--g9);color:#fff;height:52px;display:flex;align-items:stretch;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.nav-brand{padding:0 1.25rem;font-size:14px;font-weight:600;border-right:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0}
+.nav-brand small{font-size:10px;opacity:.5;font-weight:400;font-family:var(--mono)}
+.nav-tabs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:0 1rem;font-size:13px;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.6);transition:all .15s;white-space:nowrap;border-bottom:2px solid transparent;font-family:var(--font);flex-shrink:0}
+.nav-tab:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-tab.on{color:#fff;border-bottom-color:var(--g6);background:rgba(255,255,255,.09)}
+.progress-strip{height:3px;background:rgba(255,255,255,.08)}
+.progress-strip-fill{height:100%;background:var(--g6);transition:width .6s ease;width:0%}
+
+/* LAYOUT */
+.page{display:none;max-width:860px;margin:0 auto;padding:1.75rem 1rem 5rem}
+.page.on{display:block}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--gray1);border-radius:var(--rad2);padding:1.25rem}
+.card+.card{margin-top:12px}
+.sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gray5);margin:2rem 0 .75rem}
+.sec:first-child{margin-top:0}
+
+/* STATS GRID */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+@media(max-width:500px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-box{background:#fff;border:1px solid var(--gray1);border-radius:var(--rad);padding:1rem;text-align:center}
+.stat-box .val{font-size:26px;font-weight:600;color:var(--g8);font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat-box .lbl{font-size:11px;color:var(--gray5);margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+
+/* PROGRESS BAR */
+.pb-wrap{margin-bottom:.5rem}
+.pb-label{display:flex;justify-content:space-between;font-size:12px;color:var(--gray5);margin-bottom:4px}
+.pb{height:5px;background:var(--gray1);border-radius:3px;overflow:hidden}
+.pf{height:100%;background:var(--g6);border-radius:3px;transition:width .5s ease}
+
+/* CHAPTER HEADERS */
+.ch-block{margin:2.5rem 0 1rem}
+.ch-label{display:inline-flex;align-items:center;gap:10px;margin-bottom:1rem}
+.ch-badge{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:700;flex-shrink:0;font-family:var(--mono)}
+.cha{background:var(--g1);color:var(--g8)}.chb{background:var(--b1);color:var(--b8)}.chc{background:var(--a1);color:var(--a8)}.chd{background:var(--r1);color:var(--r8)}
+.ch-info h2{font-size:15px;font-weight:600;margin-bottom:1px}
+.ch-info p{font-size:12px;color:var(--gray5)}
+
+/* MODULE CARDS */
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mod-card{background:#fff;border:1px solid var(--gray1);border-radius:var(--rad2);padding:1.125rem;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.mod-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;opacity:0;transition:opacity .18s}
+.mod-card.ma::before{background:var(--g6)}.mod-card.mb::before{background:var(--b6)}.mod-card.mc::before{background:var(--a6)}.mod-card.md::before{background:var(--r6)}
+.mod-card:hover{border-color:var(--gray3);transform:translateY(-1px);box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.mod-card:hover::before{opacity:1}
+.mod-card.done{border-color:var(--g6)}.mod-card.done::before{opacity:1}
+.mod-num{font-size:10px;color:var(--gray3);font-family:var(--mono);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.mod-title{font-size:13px;font-weight:600;margin-bottom:4px;line-height:1.35;color:var(--gray9)}
+.mod-desc{font-size:11.5px;color:var(--gray5);line-height:1.5}
+.mod-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.mod-score{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;display:inline-block}
+.sc-ok{background:var(--g1);color:var(--g7)}.sc-fail{background:var(--r1);color:var(--r8)}.sc-todo{background:var(--gray1);color:var(--gray5)}
+.mod-qcount{font-size:10px;color:var(--gray3);font-family:var(--mono)}
+.chk-icon{width:18px;height:18px;background:var(--g6);border-radius:50%;display:none;align-items:center;justify-content:center;position:absolute;top:12px;right:12px;font-size:10px;color:#fff;font-weight:700}
+.mod-card.done .chk-icon{display:flex}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:var(--rad);border:1px solid var(--gray3);background:#fff;color:var(--gray9);font-size:13px;cursor:pointer;font-family:var(--font);font-weight:500;transition:all .15s;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--gray1);border-color:var(--gray5)}
+.btn:disabled{opacity:.4;cursor:default;pointer-events:none}
+.btn-primary{background:var(--g8);color:#fff;border-color:var(--g8)}.btn-primary:hover{background:var(--g7);border-color:var(--g7)}
+.btn-sm{padding:5px 13px;font-size:12px}
+.btn-danger{background:var(--r6);color:#fff;border-color:var(--r6)}.btn-danger:hover{background:var(--r8)}
+.btn-outline-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}.btn-outline-white:hover{background:rgba(255,255,255,.1)}
+
+/* LESSON CONTENT */
+.nav-row{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap}
+.breadcrumb{font-size:12px;color:var(--gray5)}
+.breadcrumb strong{color:var(--g7)}
+.lesson-body{line-height:1.8;font-size:14px}
+.lesson-body h3{font-size:17px;font-weight:600;margin-bottom:1rem;color:var(--g8);border-bottom:1px solid var(--gray1);padding-bottom:.75rem}
+.lesson-body h4{font-size:14px;font-weight:600;margin:1.5rem 0 .5rem;color:var(--gray9)}
+.lesson-body ul,.lesson-body ol{padding-left:1.4rem;margin:.5rem 0}
+.lesson-body li{margin-bottom:.4rem}
+.lesson-body p{margin-bottom:.8rem}
+.lesson-card{padding:0}
+
+/* CALLOUT BOXES */
+.callout{padding:.75rem 1rem;margin:.875rem 0;font-size:13.5px;border-radius:0 var(--rad) var(--rad) 0;line-height:1.6}
+.callout-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem;opacity:.85}
+.callout-green{background:var(--g1);border-left:3px solid var(--g6);color:#085041}
+.callout-amber{background:var(--a1);border-left:3px solid var(--a6);color:var(--a8)}
+.callout-red{background:var(--r1);border-left:3px solid var(--r6);color:var(--r8)}
+.callout-blue{background:var(--b1);border-left:3px solid var(--b6);color:var(--b8)}
+/* aliases used in lesson HTML */
+.tip{background:var(--g1);border-left:3px solid var(--g6);color:#085041;padding:.75rem 1rem;margin:.875rem 0;font-size:13px;border-radius:0 var(--rad) var(--rad) 0}
+.wrn{background:var(--a1);border-left:3px solid var(--a6);color:var(--a8);padding:.75rem 1rem;margin:.875rem 0;font-size:13px;border-radius:0 var(--rad) var(--rad) 0}
+.dng{background:var(--r1);border-left:3px solid var(--r6);color:var(--r8);padding:.75rem 1rem;margin:.875rem 0;font-size:13px;border-radius:0 var(--rad) var(--rad) 0}
+.inf{background:var(--b1);border-left:3px solid var(--b6);color:var(--b8);padding:.75rem 1rem;margin:.875rem 0;font-size:13px;border-radius:0 var(--rad) var(--rad) 0}
+
+/* TABLES */
+table.def-table,table.df{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:13px}
+table.def-table td,table.df td{padding:7px 10px;border:1px solid var(--gray1);vertical-align:top}
+table.def-table td:first-child,table.df td:first-child{font-weight:600;background:var(--gray0);width:38%;color:var(--gray7)}
+
+/* TAGS */
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px}
+.ta{background:var(--g1);color:#085041}.tb{background:var(--b1);color:var(--b8)}.tc{background:var(--a1);color:var(--a8)}.td{background:var(--r1);color:var(--r8)}.te{background:var(--p1);color:var(--p8)}
+.tok{background:#EAF3DE;color:#3B6D11}.tfail{background:var(--r1);color:var(--r8)}.tgrey{background:var(--gray1);color:var(--gray5)}
+
+/* QUIZ CARDS */
+.qcard{background:#fff;border:1px solid var(--gray1);border-radius:var(--rad2);padding:1.25rem;margin-bottom:12px}
+.qlbl{font-size:9px;font-weight:700;color:#fff;background:var(--g8);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.05em}
+.qq{font-size:14px;font-weight:600;margin-bottom:.875rem;line-height:1.5}
+.qo{background:var(--gray0);border:1px solid var(--gray1);border-radius:var(--rad);padding:.65rem 1rem;margin-bottom:7px;cursor:pointer;font-size:13px;transition:all .15s;display:flex;align-items:flex-start;gap:10px}
+.qo:hover{border-color:var(--g6);background:var(--g0)}
+.qo.correct{background:#EAF3DE;border-color:var(--g6);color:#3B6D11;pointer-events:none}
+.qo.wrong{background:var(--r1);border-color:var(--r6);color:var(--r8);pointer-events:none}
+.qo.dis{pointer-events:none}.qo.sel{border-color:var(--g6);background:var(--g0)}
+.ql{min-width:22px;height:22px;border-radius:50%;background:var(--gray1);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+.qo.correct .ql{background:var(--g6);color:#fff}.qo.wrong .ql{background:var(--r6);color:#fff}
+.qfb{padding:.65rem 1rem;border-radius:var(--rad);margin-top:.55rem;font-size:13px;display:none;line-height:1.5}
+.qfb.on{display:block}.qfb.ok{background:#EAF3DE;color:#085041}.qfb.no{background:var(--r1);color:var(--r8)}
+.exam-qo.sel-exam{border-color:var(--g6);background:var(--g0)}
+
+/* FLASHCARDS */
+.fc-controls{display:flex;align-items:center;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap}
+.fc-controls select{padding:7px 11px;border-radius:var(--rad);border:1px solid var(--gray3);background:#fff;color:var(--gray9);font-size:13px;font-family:var(--font)}
+.dot-row{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-bottom:1.1rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--gray3);transition:background .2s}
+.dot.know{background:var(--g6)}.dot.unsure{background:var(--a6)}.dot.nope{background:var(--r6)}
+.fc-scene{width:100%;perspective:1000px;cursor:pointer;user-select:none;margin-bottom:1rem}
+.fc-wrap{width:100%;min-height:220px;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.4,0,.2,1);position:relative}
+.fc-wrap.flip{transform:rotateY(180deg)}
+.fc-face{position:absolute;top:0;left:0;width:100%;min-height:220px;backface-visibility:hidden;border-radius:var(--rad2);border:1px solid var(--gray1);background:#fff;padding:1.4rem;display:flex;flex-direction:column}
+.fc-face.back{transform:rotateY(180deg)}
+.fc-wrap.flip .fc-face.front{pointer-events:none}
+.fc-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--gray5);margin-bottom:.65rem}
+.fc-q{font-size:16px;font-weight:500;line-height:1.5;flex:1;display:flex;align-items:center}
+.fc-a{font-size:13.5px;line-height:1.7;flex:1}
+.fc-a ul,.fc-a ol{padding-left:1.2rem;margin-top:.35rem}
+.fc-a li{margin-bottom:.25rem}
+.fc-hint{font-size:12px;color:var(--gray5);margin-top:auto;padding-top:.65rem;text-align:center}
+.fc-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:1rem}
+.know-row{display:flex;gap:8px;justify-content:center;margin-top:.65rem;flex-wrap:wrap}
+.kb{padding:7px 16px;border-radius:var(--rad);border:1px solid var(--gray3);background:transparent;font-size:13px;cursor:pointer;font-family:var(--font);transition:all .12s}
+.kb:hover{transform:translateY(-1px)}
+.kb.kn{border-color:var(--g6);color:#085041;background:var(--g1)}
+.kb.ku{border-color:var(--a6);color:var(--a8);background:var(--a1)}
+.kb.kno{border-color:var(--r6);color:var(--r8);background:var(--r1)}
+
+/* RESULT SCREEN */
+.rw{text-align:center;padding:2rem 1rem}
+.rpct{font-size:56px;font-weight:700;line-height:1;font-family:var(--mono)}
+.rsub{margin:.75rem 0 1.5rem;font-size:15px;color:var(--gray5)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:400px;margin:0 auto 2rem}
+.rstat{background:var(--gray0);border-radius:var(--rad);padding:.875rem;text-align:center}
+.rstat-val{font-size:24px;font-weight:600;font-family:var(--mono)}
+.rstat-lbl{font-size:11px;color:var(--gray5);margin-top:2px}
+
+/* EXAM */
+.exam-banner{background:var(--g9);color:#fff;border-radius:var(--rad2);padding:1.5rem;margin-bottom:1.5rem}
+.exam-banner h2{font-size:17px;font-weight:600;margin-bottom:.5rem}
+.exam-banner p{font-size:13px;opacity:.75;line-height:1.7}
+.exam-stats-row{display:flex;gap:10px;margin-top:1rem;flex-wrap:wrap}
+.est{background:rgba(255,255,255,.1);border-radius:var(--rad);padding:.65rem 1rem;flex:1;text-align:center;min-width:80px}
+.est .ev{font-size:20px;font-weight:700;font-family:var(--mono)}
+.est .el{font-size:11px;opacity:.65;margin-top:2px}
+.timer-box{font-family:var(--mono);font-size:15px;color:var(--g4);background:rgba(255,255,255,.08);padding:4px 14px;border-radius:20px}
+.timer-box.urgent{color:#ff6b6b}
+.exam-q-count{font-size:12px;color:var(--gray5);margin-bottom:.5rem}
+
+/* GLOSSARY */
+.gloss-item{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:.75rem 0;border-bottom:1px solid var(--gray1);font-size:13.5px}
+.gloss-term{font-weight:600;color:var(--g7)}
+
+/* CTA BAR */
+.cta-bar{background:var(--g8);color:#fff;border-radius:var(--rad2);padding:1.25rem 1.5rem;margin-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.cta-bar h3{font-size:15px;font-weight:600}
+.cta-bar p{font-size:12px;opacity:.7;margin-top:2px}
+
+/* HIDDEN */
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<nav class="app-nav">
+  <div class="nav-brand">VCA VOL <small>2026</small></div>
+  <div class="nav-tabs">
+    <button class="nav-tab on" onclick="showPage('home')">🏠 Home</button>
+    <button class="nav-tab" onclick="showPage('cursus')">📖 Cursus</button>
+    <button class="nav-tab" onclick="showPage('flashcards')">🃏 Flashcards</button>
+    <button class="nav-tab" onclick="showPage('oefentoets')">✏️ Oefentoets</button>
+    <button class="nav-tab" onclick="showPage('examen')">🎓 Examen</button>
+  </div>
+  <div style="padding:0 1rem;display:flex;align-items:center">
+    <div class="timer-box hidden" id="exam-timer-nav">00:00</div>
+  </div>
+</nav>
+<div class="progress-strip"><div class="progress-strip-fill" id="global-prog"></div></div>
+
+<!-- ============ HOME ============ -->
+<div id="page-home" class="page on">
+  <div class="stats-grid">
+    <div class="stat-box"><div class="val" id="h-modules">0</div><div class="lbl">Modules klaar</div></div>
+    <div class="stat-box"><div class="val" id="h-cards">0</div><div class="lbl">Flashcards geleerd</div></div>
+    <div class="stat-box"><div class="val" id="h-quiz">0</div><div class="lbl">Oefenvragen</div></div>
+    <div class="stat-box"><div class="val" id="h-exam">—</div><div class="lbl">Laatste examen</div></div>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="pb-wrap">
+      <div class="pb-label"><span>Studievoortgang</span><span id="h-pct">0%</span></div>
+      <div class="pb"><div class="pf" id="h-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="sec">Modules per hoofdstuk</div>
+  <div id="home-module-list"></div>
+
+  <div class="cta-bar">
+    <div><h3>Klaar voor het examen?</h3><p>40 vragen · 60 minuten · slagingsgrens 70%</p></div>
+    <button class="btn btn-outline-white" onclick="showPage('examen')">Start examen →</button>
+  </div>
+</div>
+
+<!-- ============ CURSUS ============ -->
+<div id="page-cursus" class="page">
+  <div id="cursus-overview"></div>
+  <div id="cursus-lesson" class="hidden">
+    <div class="nav-row">
+      <button class="btn btn-sm" onclick="backToCursus()">← Terug</button>
+      <span class="breadcrumb">Cursus › <strong id="lesson-breadcrumb"></strong></span>
+    </div>
+    <div class="card lesson-body" id="lesson-content"></div>
+    <div style="margin-top:1.5rem" id="lesson-questions"></div>
+    <div style="display:flex;gap:10px;margin-top:1.5rem;flex-wrap:wrap">
+      <button class="btn btn-primary" id="lesson-done-btn" onclick="markModuleDone()">✓ Module afgerond</button>
+      <button class="btn" onclick="backToCursus()">← Terug naar overzicht</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FLASHCARDS ============ -->
+<div id="page-flashcards" class="page">
+  <div class="fc-controls">
+    <select id="fc-cat" onchange="fcFilter()">
+      <option value="all">Alle onderwerpen</option>
+      <option value="a">Deel A — Regelgeving &amp; preventie</option>
+      <option value="b">Deel B — Werkplek &amp; PBM's</option>
+      <option value="c">Deel C — Gevaarlijke stoffen &amp; elektriciteit</option>
+      <option value="d">Deel D — Incidenten &amp; noodsituaties</option>
+      <option value="e">Begrippenlijst SSVV</option>
+    </select>
+    <button class="btn btn-sm" onclick="fcShuffle()">Schud</button>
+    <button class="btn btn-sm btn-primary" onclick="fcReset()">Opnieuw</button>
+  </div>
+  <div class="pb-wrap">
+    <div class="pb-label"><span id="fc-prog-lbl">0 / 0 beoordeeld</span></div>
+    <div class="pb"><div class="pf" id="fc-pb" style="width:0%"></div></div>
+  </div>
+  <div class="dot-row" id="fc-dots"></div>
+  <div class="fc-scene" onclick="fcFlip()">
+    <div class="fc-wrap" id="fc-wrap">
+      <div class="fc-face front">
+        <div class="fc-lbl">Vraag</div>
+        <div class="tag" id="fc-cat-front" style="margin-bottom:.75rem"></div>
+        <div class="fc-q" id="fc-q"></div>
+        <div class="fc-hint">Klik om het antwoord te zien</div>
+      </div>
+      <div class="fc-face back">
+        <div class="fc-lbl">Antwoord</div>
+        <div class="tag" id="fc-cat-back" style="margin-bottom:.75rem"></div>
+        <div class="fc-a" id="fc-a"></div>
+      </div>
+    </div>
+  </div>
+  <div class="know-row hidden" id="fc-know-row">
+    <button class="kb kn" onclick="fcRate('know')">✓ Wist ik</button>
+    <button class="kb ku" onclick="fcRate('unsure')">~ Twijfel</button>
+    <button class="kb kno" onclick="fcRate('nope')">✗ Wist ik niet</button>
+  </div>
+  <div class="fc-nav">
+    <button class="btn btn-sm" onclick="fcPrev()">← Vorige</button>
+    <span style="font-size:13px;color:var(--gray5)" id="fc-nav-lbl">1 van 0</span>
+    <button class="btn btn-sm btn-primary" onclick="fcNext()">Volgende →</button>
+  </div>
+  <div id="fc-summary" class="hidden">
+    <div class="rgrid">
+      <div class="rstat"><div class="rstat-val" style="color:var(--g6)" id="fc-r-know">0</div><div class="rstat-lbl">Kende ik</div></div>
+      <div class="rstat"><div class="rstat-val" style="color:var(--a6)" id="fc-r-unsure">0</div><div class="rstat-lbl">Twijfel</div></div>
+      <div class="rstat"><div class="rstat-val" style="color:var(--r6)" id="fc-r-nope">0</div><div class="rstat-lbl">Nog leren</div></div>
+    </div>
+    <div style="text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="fcStudyWeak()">Oefen twijfel + niet geweten</button>
+      <button class="btn" onclick="fcReset()">Alles opnieuw</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ OEFENTOETS ============ -->
+<div id="page-oefentoets" class="page">
+  <div id="oe-setup">
+    <div class="sec">Kies onderwerp</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem">
+      <button class="btn on" onclick="oeSetCat('all',this)">Alle vragen</button>
+      <button class="btn" onclick="oeSetCat('a',this)">Deel A</button>
+      <button class="btn" onclick="oeSetCat('b',this)">Deel B</button>
+      <button class="btn" onclick="oeSetCat('c',this)">Deel C</button>
+      <button class="btn" onclick="oeSetCat('d',this)">Deel D</button>
+    </div>
+    <button class="btn btn-primary" style="margin-bottom:1.5rem" onclick="oeStart()">Start oefentoets →</button>
+  </div>
+  <div id="oe-quiz" class="hidden">
+    <div class="nav-row">
+      <button class="btn btn-sm" onclick="oeStop()">← Stop</button>
+      <span style="font-size:13px;color:var(--gray5)" id="oe-counter">Vraag 1 van 20</span>
+      <span class="tag tok" id="oe-score-tag">Score: 0/0</span>
+    </div>
+    <div id="oe-qcard"></div>
+    <button class="btn btn-primary" id="oe-next-btn" onclick="oeNext()" style="margin-top:1rem;display:none">Volgende vraag →</button>
+  </div>
+  <div id="oe-result" class="hidden">
+    <div class="rw">
+      <div class="rpct" id="oe-pct"></div>
+      <div class="rsub" id="oe-sub"></div>
+      <div class="rgrid">
+        <div class="rstat"><div class="rstat-val" style="color:var(--g6)" id="oe-r-goed">0</div><div class="rstat-lbl">Goed</div></div>
+        <div class="rstat"><div class="rstat-val" style="color:var(--r6)" id="oe-r-fout">0</div><div class="rstat-lbl">Fout</div></div>
+        <div class="rstat"><div class="rstat-val" id="oe-r-tot">0</div><div class="rstat-lbl">Totaal</div></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="oeStart()">Nog een keer</button>
+        <button class="btn" onclick="oeStop()">Terug</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EXAMEN ============ -->
+<div id="page-examen" class="page">
+  <div id="exam-start">
+    <div class="exam-banner">
+      <h2>VCA VOL Examentraining</h2>
+      <p>40 willekeurige vragen uit de volledige vragenbank. Je hebt 60 minuten. Slagingsgrens is 70% (28 van 40 vragen goed). Je krijgt pas na afloop te zien wat goed of fout was.</p>
+      <div class="exam-stats-row">
+        <div class="est"><div class="ev">40</div><div class="el">Vragen</div></div>
+        <div class="est"><div class="ev">60</div><div class="el">Minuten</div></div>
+        <div class="est"><div class="ev">70%</div><div class="el">Slagingsgrens</div></div>
+      </div>
+    </div>
+    <button class="btn btn-primary" style="font-size:15px;padding:12px 28px;border-radius:var(--rad2)" onclick="examStart()">Start examen →</button>
+  </div>
+  <div id="exam-main" class="hidden">
+    <div class="nav-row" style="justify-content:space-between">
+      <span class="exam-q-count" id="exam-counter">Vraag 1 van 40</span>
+      <div class="timer-box" id="exam-timer">60:00</div>
+    </div>
+    <div class="pb-wrap"><div class="pb"><div class="pf" id="exam-pb" style="width:0%"></div></div></div>
+    <div id="exam-qcard" style="margin-top:1rem"></div>
+    <div style="display:flex;gap:10px;margin-top:1.25rem;flex-wrap:wrap">
+      <button class="btn" id="exam-prev-btn" onclick="examPrev()" disabled>← Vorige</button>
+      <button class="btn btn-primary" id="exam-next-btn" onclick="examNext()">Volgende →</button>
+      <button class="btn btn-danger" id="exam-submit-btn" onclick="examSubmit()" style="display:none">Inleveren</button>
+    </div>
+  </div>
+  <div id="exam-result" class="hidden">
+    <div class="rw">
+      <div class="rpct" id="exam-pct"></div>
+      <div class="rsub" id="exam-sub"></div>
+      <div class="rgrid">
+        <div class="rstat"><div class="rstat-val" style="color:var(--g6)" id="exam-r-goed">0</div><div class="rstat-lbl">Goed</div></div>
+        <div class="rstat"><div class="rstat-val" style="color:var(--r6)" id="exam-r-fout">0</div><div class="rstat-lbl">Fout</div></div>
+        <div class="rstat"><div class="rstat-val" id="exam-r-tot">0</div><div class="rstat-lbl">Totaal</div></div>
+      </div>
+    </div>
+    <div class="sec">Uitgewerkte vragen</div>
+    <div id="exam-review"></div>
+    <button class="btn btn-primary" style="margin-top:1.5rem" onclick="examReset()">Nieuw examen</button>
+  </div>
+</div>
+
+<script>
+// =====================================================================
+// DATA
+// =====================================================================
+const MODS=[
+{id:'a1',ch:'a',title:'Regelgeving & veiligheidsregels',desc:'Arbo-wet, RI&E, rechten en plichten, NLA',
+lesson:`<div class="lesson-card"><h3>A1 — Regelgeving & veiligheidsregels</h3>
+<p>De <strong>Arbeidsomstandighedenwet (Arbo-wet)</strong> is de wettelijke basis voor veilig en gezond werken in Nederland.</p>
+<h4>Werkgeversverplichtingen</h4>
+<ul><li>Opstellen van een <strong>Risico-Inventarisatie &amp; Evaluatie (RI&amp;E)</strong> — verplicht voor elk bedrijf</li>
+<li>Bijbehorend <strong>Plan van Aanpak</strong> met maatregelen en termijnen</li>
+<li>Informatie, instructie en toezicht geven</li>
+<li>Aanstellen van een <strong>preventiemedewerker</strong></li>
+<li>Aanstellen van een <strong>arbo- of bedrijfsarts</strong> voor verzuimbegeleiding</li></ul>
+<h4>Werknemersverplichtingen</h4>
+<ul><li>Meewerken aan veiligheidsmaatregelen</li>
+<li>PBM correct gebruiken</li>
+<li>Gevaarlijke situaties <em>direct</em> melden</li>
+<li>Recht op werkonderbreking bij ernstig gevaar</li></ul>
+<div class="callout callout-blue"><div class="callout-title">VOL-specifiek</div>Als operationeel leidinggevende ben jij de dagelijkse schakel. Jij bent verantwoordelijk voor de veiligheid van jouw team.</div>
+<h4>Toezicht en handhaving</h4>
+<ul><li><strong>Nederlandse Arbeidsinspectie (NLA)</strong>: controleert naleving, kan boetes opleggen (tot €50.000 per overtreding)</li>
+<li>Bij meerdere werkgevers op één locatie: <strong>V&amp;G-plan</strong> verplicht</li>
+<li><strong>Arbeidstijdenwet</strong>: regelt werk- en rusttijden</li></ul>
+<h4>LMRA en Toolboxmeeting</h4>
+<ul><li><strong>LMRA</strong> (Laatste Minuut Risico Analyse): vlak vóór de taak — signaleer last-minute gevaren</li>
+<li><strong>Toolboxmeeting</strong>: korte veiligheidsinstructie (5–15 min) vóór aanvang werkzaamheden</li></ul>
+<table class="def-table"><tr><td>RI&amp;E</td><td>Risico-Inventarisatie &amp; Evaluatie — verplicht voor elk bedrijf</td></tr>
+<tr><td>NLA</td><td>Nederlandse Arbeidsinspectie — handhaaft de Arbo-wet</td></tr>
+<tr><td>LMRA</td><td>Laatste Minuut Risico Analyse — vlak vóór de taak</td></tr>
+<tr><td>V&amp;G-plan</td><td>Veiligheids- en Gezondheidsplan — bij meerdere werkgevers op 1 locatie</td></tr></table>
+<div class="callout callout-green"><div class="callout-title">Tip voor het examen</div>De werkgéver is primair verantwoordelijk, maar als VOL-leidinggevende ben jij de dagelijkse uitvoerder van dat beleid.</div></div>`,
+questions:[
+{q:"Wie is primair verantwoordelijk voor een veilige werkplek?",opts:["De werknemer","De werkgever","De overheid","De Arbo-dienst"],ans:1,exp:"De werkgever is primair verantwoordelijk op basis van de Arbo-wet."},
+{q:"Wat is een RI&E?",opts:["Een risicoberekening door een ingenieur","Een verplichte inventarisatie van alle gevaren op de werkplek","Een rapport na een arbeidsongeval","Een inspectie door de NLA"],ans:1,exp:"RI&E = Risico-Inventarisatie & Evaluatie. Elk bedrijf is wettelijk verplicht een RI&E op te stellen."},
+{q:"Wanneer voer je een LMRA uit?",opts:["Aan het begin van elke werkweek","Tijdens de toolboxmeeting","Vlak vóór aanvang van een specifieke taak","Aan het einde van de werkdag"],ans:2,exp:"De LMRA doe je vlak vóór je begint met een taak. Je signaleert last-minute gevaren."},
+{q:"Wanneer is een V&G-plan verplicht?",opts:["Altijd op elke bouwplaats","Alleen bij werken op hoogte","Als meerdere werkgevers tegelijk op één locatie werken","Alleen in de petrochemie"],ans:2,exp:"Een V&G-plan is verplicht wanneer meerdere werkgevers (aannemers) tegelijk op één locatie werken."},
+{q:"Welke organisatie handhaaft de Arbo-wet in Nederland?",opts:["De gemeente","Het ministerie van VWS","De Nederlandse Arbeidsinspectie (NLA)","De Kamer van Koophandel"],ans:2,exp:"De NLA controleert of de Arbo-wet wordt nageleefd en kan boetes opleggen."},
+{q:"Wat mag een werknemer doen bij ernstig en onmiddellijk gevaar?",opts:["Gewoon doorwerken, maar het later melden","Het werk onmiddellijk onderbreken","Alleen stoppen na toestemming van de werkgever","Een klacht indienen bij de vakbond"],ans:1,exp:"Een werknemer heeft wettelijk het recht om het werk te onderbreken bij ernstig gevaar (Arbo-wet art. 29)."},
+{q:"Wat is de taak van een preventiemedewerker?",opts:["Productieplanning bewaken","De werkgever adviseren over veiligheid en de RI&E ondersteunen","BHV-trainingen geven","Arbeidscontracten opstellen"],ans:1,exp:"De preventiemedewerker adviseert de werkgever op het gebied van arbeidsomstandigheden en ondersteunt bij de RI&E."}
+]},
+{id:'a2',ch:'a',title:'Veilig werken, overleg & inspecties',desc:'Toolboxmeeting, werkvergunningen, BHV, inspectieronde',
+lesson:`<div class="lesson-card"><h3>A2 — Veilig werken, overleg & inspecties</h3>
+<p>Goede communicatie en structureel overleg over veiligheid vóór en tijdens de werkzaamheden zijn onmisbaar.</p>
+<h4>Toolboxmeeting</h4>
+<ul><li>Korte veiligheidsinstructie (5–15 min) vóór aanvang</li>
+<li>Inhoud: gevaren van die dag, vereiste PBM, noodprocedures, bijzonderheden</li>
+<li>Documenteer altijd: datum, aanwezigen, onderwerp, actiepunten</li>
+<li>Jij bent als VOL verantwoordelijk voor het houden én archiveren</li></ul>
+<h4>Werkvergunningen</h4>
+<ul><li>Schriftelijke toestemming voor risicovolle werkzaamheden</li>
+<li>Verplicht bij: besloten ruimten, vuurwerk/lassen, graven, elektra, werken op hoogte</li>
+<li>Bevat: taakbeschrijving, risico's, maatregelen, namen, geldigheidsduur</li></ul>
+<div class="callout callout-amber"><div class="callout-title">Let op</div>Nooit starten met risicovolle werkzaamheden zonder geldige werkvergunning — ook niet als er tijdsdruk is.</div>
+<h4>BHV — Bedrijfshulpverlening</h4>
+<ul><li>Elke werkgever is verplicht BHV te organiseren (Arbo-wet art. 15)</li>
+<li>Taken: eerste hulp, brand bestrijden in beginstadium, ontruimen, hulpdiensten alarmeren</li></ul>
+<h4>Veiligheidsinspecties als leidinggevende</h4>
+<ul><li>Dagelijkse rondgang: vluchtwegen vrij? PBM aanwezig en gedragen? Orde en netheid?</li>
+<li>Gereedschap en machines: gekeurd en in orde?</li>
+<li>Bevindingen registreren, acties uitzetten en opvolgen</li></ul>
+<div class="callout callout-green"><div class="callout-title">Jouw rol</div>Als leidinggevende ben jij het veiligheidsvisitekaartje van je team. Jouw gedrag bepaalt de veiligheidscultuur op de vloer.</div></div>`,
+questions:[
+{q:"Waarvoor gebruik je een werkvergunning?",opts:["Als bewijs dat je VCA Vol hebt","Als schriftelijke toestemming voor risicovolle werkzaamheden","Om gereedschap te mogen gebruiken","Als aanvraag voor overwerk"],ans:1,exp:"Een werkvergunning is schriftelijke toestemming voor risicovolle werkzaamheden, met risico's, maatregelen en geldigheidsduur."},
+{q:"Wie is verantwoordelijk voor het organiseren van de toolboxmeeting?",opts:["De medewerkers zelf","De arbodienst","De operationeel leidinggevende (VOL)","De directie"],ans:2,exp:"Als VOL-leidinggevende ben jij verantwoordelijk voor het organiseren, leiden en documenteren van toolboxmeetings."},
+{q:"Wat is de wettelijke basis voor BHV?",opts:["Besluit brandveilig gebruik gebouwen","Arbowet artikel 15","NEN 3140","Arbeidstijdenwet artikel 8"],ans:1,exp:"De verplichting tot BHV is vastgelegd in artikel 15 van de Arbowet."},
+{q:"Welke informatie moet in een werkvergunning staan?",opts:["Alleen de naam van de uitvoerder","Taakbeschrijving, risico's, maatregelen, namen en geldigheidsduur","Alleen het tijdstip van uitvoering","De dagprijs van de werkzaamheden"],ans:1,exp:"Een werkvergunning bevat minimaal: taakbeschrijving, risico's, maatregelen, namen en geldigheidsduur."},
+{q:"Wat controleer je tijdens een dagelijkse veiligheidsinspectie?",opts:["Alleen of iedereen aanwezig is","Vluchtwegen, PBM-gebruik, orde en netheid en toestand van gereedschap","Alleen de aanwezigheidslijst","Of de productienormen gehaald worden"],ans:1,exp:"Een dagelijkse rondgang omvat: vrije vluchtwegen, PBM-gebruik, orde en netheid, en staat van gereedschap."}
+]},
+{id:'a3',ch:'a',title:'Preventie',desc:'Arbeidshygiënische strategie, veiligheidsladder, ijsbergmodel',
+lesson:`<div class="lesson-card"><h3>A3 — Preventie</h3>
+<p>Preventie is het voorkómen van onveilige situaties. De volgorde van maatregelen ligt wettelijk vast in de <strong>arbeidshygiënische strategie</strong>.</p>
+<h4>Arbeidshygiënische strategie (hoog → laag effectiviteit)</h4>
+<ol><li><strong>Eliminatie</strong> — Verwijder het gevaar volledig</li>
+<li><strong>Substitutie</strong> — Vervang door een minder gevaarlijke stof of methode</li>
+<li><strong>Technische maatregelen</strong> — Afscherming, ventilatie, automatisering</li>
+<li><strong>Organisatorische maatregelen</strong> — Taakverdeling, werktijden, procedures, training</li>
+<li><strong>Persoonlijke beschermingsmiddelen (PBM)</strong> — Laatste redmiddel</li></ol>
+<div class="callout callout-amber"><div class="callout-title">Cruciaal</div>PBM is altijd de laatste maatregel. Het lost het risico niet op — het beschermt de persoon.</div>
+<h4>Veiligheidsladder (Safety Culture Ladder)</h4>
+<table class="def-table">
+<tr><td>Trede 1</td><td>Pathologisch — "We werken veilig als we niet gepakt worden"</td></tr>
+<tr><td>Trede 2</td><td>Reactief — Actie nemen ná een incident</td></tr>
+<tr><td>Trede 3</td><td>Calculatief — Systemen aanwezig, maar het gevoel ontbreekt</td></tr>
+<tr><td>Trede 4</td><td>Proactief — Actief gevaren signaleren, ook zonder incident</td></tr>
+<tr><td>Trede 5</td><td>Generatief — Veiligheid zit in het DNA van de organisatie</td></tr></table>
+<h4>IJsbergmodel (Bird's Triangle)</h4>
+<p>Voor elk ernstig arbeidsongeval zijn er gemiddeld 29 lichte ongelukken en 300 bijna-ongelukken. Het meeste preventiewinst zit in het aanpakken van het <em>onzichtbare</em> deel.</p>
+<div class="callout callout-green"><div class="callout-title">Jouw rol als VOL</div>Bespreek bijna-ongelukken actief in de toolboxmeeting. Zo verschuif je de veiligheidscultuur van reactief naar proactief.</div></div>`,
+questions:[
+{q:"Wat is de juiste volgorde van de arbeidshygiënische strategie?",opts:["PBM → Technisch → Organisatorisch → Eliminatie","Eliminatie → Substitutie → Technisch → Organisatorisch → PBM","Organisatorisch → PBM → Eliminatie → Technisch","Substitutie → Eliminatie → Technisch → PBM"],ans:1,exp:"De AHS gaat van hoog (eliminatie) naar laag (PBM als laatste redmiddel)."},
+{q:"Waarom is PBM de laatste stap in de strategie?",opts:["Omdat PBM te duur is","Omdat PBM het risico niet wegneemt maar alleen de persoon beschermt","Omdat PBM zonder vergunning verboden is","Omdat PBM alleen voor professionals is"],ans:1,exp:"PBM neemt het gevaar zelf niet weg — het beschermt alleen de drager. Daardoor is het de minst effectieve maatregel."},
+{q:"Op welke trede staat een organisatie die alleen handelt ná een incident?",opts:["Trede 1 — Pathologisch","Trede 2 — Reactief","Trede 3 — Calculatief","Trede 4 — Proactief"],ans:1,exp:"Trede 2 (Reactief) kenmerkt zich door pas actie te ondernemen nadat er een incident is geweest."},
+{q:"Wat laat het ijsbergmodel zien?",opts:["De dikte van een helm","De verhouding ernstige / lichte ongelukken / bijna-ongelukken","De hoogte waarop valbeveiliging verplicht is","Het gewicht bij hijswerkzaamheden"],ans:1,exp:"Het ijsbergmodel: 1 ernstig ongeluk boven water, eronder tientallen lichte ongelukken en honderden bijna-ongelukken."},
+{q:"Je wilt gebruik van een gevaarlijk oplosmiddel aanpakken. Wat is de beste eerste maatregel?",opts:["Alle medewerkers een gasmasker geven","Een waarschuwingsbord plaatsen","Onderzoeken of het oplosmiddel vervangen kan worden","De blootstellingstijd verkorten"],ans:2,exp:"Substitutie staat hoger in de AHS dan organisatorische maatregelen of PBM. Altijd eerst de bron aanpakken."}
+]},
+{id:'b1',ch:'b',title:'De werkplek',desc:'Orde en netheid, vluchtwegen, markering, 5S',
+lesson:`<div class="lesson-card"><h3>B1 — De werkplek</h3>
+<p>Een geordende werkplek is de basis van veilig werken. Wanorde leidt tot struikelgevaar en belemmerde vluchtwegen.</p>
+<h4>Orde en netheid — 5S</h4>
+<ol><li><strong>Scheiden</strong> — Verwijder alles wat niet thuishoort</li>
+<li><strong>Schikken</strong> — Alles een vaste, duidelijke plek</li>
+<li><strong>Schoonmaken</strong> — Dagelijkse basisschoonmaak</li>
+<li><strong>Standaardiseren</strong> — Leg procedures vast</li>
+<li><strong>Standhouden</strong> — Discipline en regelmatige controle</li></ol>
+<h4>Vluchtwegen en nooduitgangen</h4>
+<ul><li>Altijd vrij en onbelemmerd — nooit blokkeren</li>
+<li>Minimale breedte: <strong>0,8 m</strong> voor personen, <strong>1,2 m</strong> als transportroute</li>
+<li>Goed verlicht en voorzien van vluchtrouteaanduidingen (groen/wit)</li>
+<li>Nooduitgangen nooit op slot tijdens werktijden</li></ul>
+<h4>Veiligheidsmarkeringen</h4>
+<table class="def-table">
+<tr><td>Geel/zwart</td><td>Waarschuwing voor obstakel of gevaar</td></tr>
+<tr><td>Rood/wit</td><td>Verboden gebied</td></tr>
+<tr><td>Blauw</td><td>Gebod — iets is verplicht (PBM dragen)</td></tr>
+<tr><td>Groen/wit</td><td>Veiligheid, vluchtwegen, EHBO</td></tr>
+<tr><td>Rood</td><td>Verbod of brandblusapparatuur</td></tr></table>
+<div class="callout callout-green"><div class="callout-title">Dagelijkse rondgang</div>Start de dag met een korte rondgang. Controleer vluchtwegen, afzettingen en PBM-gebruik.</div></div>`,
+questions:[
+{q:"Wat is de minimale breedte van een vluchtweg voor personen?",opts:["0,5 meter","0,8 meter","1,2 meter","1,5 meter"],ans:1,exp:"Een vluchtweg voor personen moet minimaal 0,8 meter breed zijn."},
+{q:"Welke kleurcodering geeft een verboden gebied aan?",opts:["Geel/zwart","Groen/wit","Rood/wit","Blauw/wit"],ans:2,exp:"Rood/wit markeert verboden gebieden. Geel/zwart is waarschuwing; blauw is een gebod."},
+{q:"Wat doe je als een nooduitgang geblokkeerd is?",opts:["Het is tijdelijk niet erg","Direct opruimen en de leidinggevende informeren","Aan de schoonmaker overlaten","Alleen melden bij een inspectie"],ans:1,exp:"Een geblokkeerde nooduitgang is direct levensgevaarlijk. Je ruimt het onmiddellijk op en meldt het."},
+{q:"Wat betekent een blauw veiligheidsbord?",opts:["Gevaar — verboden te betreden","Gebod — iets is verplicht","Waarschuwing voor brand","Aanduiding van vluchtweg"],ans:1,exp:"Blauwe borden zijn gebodsborden: verplicht gedrag zoals helm of veiligheidsbril dragen."},
+{q:"Welke kleur gebruiken vluchtrouteaanduidingen?",opts:["Rood/wit","Geel/zwart","Groen/wit","Blauw/wit"],ans:2,exp:"Vluchtwegen worden aangegeven met groen/witte borden. Groen staat voor veiligheid en vluchtwegen."}
+]},
+{id:'b2',ch:'b',title:'Persoonlijke beschermingsmiddelen',desc:'PBM-typen, CE-markering, keuring, gehoorbescherming',
+lesson:`<div class="lesson-card"><h3>B2 — Persoonlijke beschermingsmiddelen (PBM)</h3>
+<p>PBM zijn de <em>laatste</em> verdedigingslinie. Ze beschermen de drager, maar lossen het onderliggende risico niet op.</p>
+<h4>Hoofdcategorieën</h4>
+<table class="def-table">
+<tr><td>Hoofd</td><td>Veiligheidshelm (EN 397), stootmuts</td></tr>
+<tr><td>Ogen / gezicht</td><td>Veiligheidsbril, spatbril, gelaatsscherm</td></tr>
+<tr><td>Gehoor</td><td>Gehoorkap, oordopjes (verplicht boven 85 dB)</td></tr>
+<tr><td>Ademhaling</td><td>Stofmasker P1/P2/P3, halfgelaats- of volgelaatsmasker</td></tr>
+<tr><td>Handen</td><td>Handschoenen (snij-, chemisch-, hitte- of koudbestendig)</td></tr>
+<tr><td>Voeten</td><td>Veiligheidsschoenen S1 / S2 / S3</td></tr>
+<tr><td>Lichaam / val</td><td>Veiligheidsharnas (EN 361), hoogzichtbaar vest</td></tr></table>
+<h4>CE-markering en categorieën</h4>
+<ul><li>Alle PBM moeten een <strong>CE-keurmerk</strong> hebben — wettelijk verplicht</li>
+<li>Categorie I: lage risico's (werkhandschoenen voor kou)</li>
+<li>Categorie II: gemiddelde risico's (helm, schoenen) — typegoedkeuring vereist</li>
+<li>Categorie III: hoge risico's (val, chemisch, hitte) — periodieke herkeuring verplicht</li></ul>
+<h4>Gehoorbescherming in detail</h4>
+<ul><li>Aanbieden verplicht boven <strong>80 dB(A)</strong> dagelijks gemiddeld</li>
+<li>Dragen verplicht boven <strong>85 dB(A)</strong></li>
+<li>Maximale blootstelling: <strong>87 dB(A)</strong> (ook mét PBM)</li></ul>
+<h4>Schoenen: klassen</h4>
+<table class="def-table">
+<tr><td>S1</td><td>Stalen neus, antistatisch, energieopname hak</td></tr>
+<tr><td>S2</td><td>S1 + waterbestendig bovenleer</td></tr>
+<tr><td>S3</td><td>S2 + doorprikbestendige zool (bouwplaats standaard)</td></tr></table>
+<div class="callout callout-red"><div class="callout-title">Harnas na een val</div>Na een val met harnas: altijd buiten gebruik stellen en vervangen — ook zonder zichtbare beschadiging.</div></div>`,
+questions:[
+{q:"Boven welk geluidsniveau is gehoorbescherming verplicht te dragen?",opts:["75 dB(A)","80 dB(A)","85 dB(A)","90 dB(A)"],ans:2,exp:"Boven 85 dB(A) is dragen verplicht. Aanbieden is al verplicht vanaf 80 dB(A)."},
+{q:"Wat betekent de CE-markering op PBM?",opts:["Het PBM is goedkoop","Het PBM voldoet aan Europese veiligheidsstandaarden","Het PBM is alleen voor bouwplaatsen","Goedgekeurd door de NLA"],ans:1,exp:"CE-markering geeft aan dat het PBM voldoet aan de Europese veiligheidsrichtlijnen."},
+{q:"Welke veiligheidsschoen is verplicht op bouwplaatsen met risico op doorprikken?",opts:["S1","S2","S3","S4"],ans:2,exp:"S3 heeft een doorprikbestendige zool. Dit is de standaard voor bouwplaatsen met spijkerrisico."},
+{q:"Wat doe je als een medewerker weigert een veiligheidsbril te dragen?",opts:["Zijn keuze respecteren","Hem aanspreken, uitleggen waarom het verplicht is en het gesprek documenteren","Een boete opleggen","Het negeren"],ans:1,exp:"Als leidinggevende spreek je de medewerker aan, legt de verplichting uit en documenteer je het gesprek."},
+{q:"Wat doe je met een harnas na een val?",opts:["Visueel inspecteren en hergebruiken als er niets te zien is","Direct buiten gebruik stellen en vervangen","Laten keuren door een collega","Alleen vervangen bij zichtbare schade"],ans:1,exp:"Na een val moet een harnas altijd buiten gebruik gesteld en vervangen worden. Interne schade is niet zichtbaar."},
+{q:"Tot welke categorie behoort een veiligheidsharnas?",opts:["Categorie I","Categorie II","Categorie III","Categorie IV"],ans:2,exp:"Een veiligheidsharnas valt onder Categorie III PBM — periodieke herkeuring verplicht."}
+]},
+{id:'b3',ch:'b',title:'Arbeidsmiddelen',desc:'Keuring, CE-markering, LOTO, steigers, handgereedschap',
+lesson:`<div class="lesson-card"><h3>B3 — Arbeidsmiddelen</h3>
+<p>Arbeidsmiddelen zijn alle hulpmiddelen die je bij het werk gebruikt: gereedschap, machines, ladders, steigers. Ze moeten veilig zijn en periodiek gekeurd worden.</p>
+<h4>Keuring van arbeidsmiddelen</h4>
+<ul><li><strong>Visuele inspectie</strong>: vóór elk gebruik door de gebruiker</li>
+<li><strong>Periodieke keuring</strong>: door een bevoegd persoon, frequentie per type machine</li>
+<li>Gekeurd gereedschap heeft een keuringssticker (kleur wisselt per jaar)</li>
+<li>Na een incident of val: altijd opnieuw keuren vóór hergebruik</li></ul>
+<h4>LOTO — Lock Out Tag Out</h4>
+<ul><li>Procedure om energiebronnen te vergrendelen vóór onderhoud of reparatie</li>
+<li>Geldt voor: elektriciteit, hydrauliek, pneumatiek, chemische druk, warmte, mechanische spanning</li>
+<li>Stappen: Aanwijzen → Uitschakelen → Isoleren → Vergrendelen → Taggen → Testen → Uitvoeren</li>
+<li>Elke medewerker die aan de machine werkt, plaatst zijn <em>eigen</em> slot</li></ul>
+<div class="callout callout-red"><div class="callout-title">Nooit</div>Nooit onderhoud uitvoeren aan een machine die nog onder spanning staat. LOTO is verplicht — geen uitzondering.</div>
+<h4>Steigers</h4>
+<ul><li>Opbouwen, wijzigen en afbreken: alleen door een bevoegd persoon</li>
+<li>Goedkeuring vastleggen in <strong>steigerboek</strong> of met groen/rood label</li>
+<li>Steigervloer: minimaal <strong>0,6 m</strong> breed, planken zonder gaten, goed vastgezet</li>
+<li>Leuning: borstwering 1,0 m hoog, knieplank en voetplank</li></ul>
+<div class="callout callout-green"><div class="callout-title">Tip</div>Geef het goede voorbeeld. Gebruik nooit verkeerd gereedschap om tijd te sparen.</div></div>`,
+questions:[
+{q:"Wat is LOTO en wanneer pas je het toe?",opts:["Lock Out Tag Out — bij dagelijks gebruik","Lock Out Tag Out — vóór onderhoud of reparatie aan machines","Last On Top Out — bij stapelen","Lock On Turn Off — bij afsluiten"],ans:1,exp:"LOTO = Lock Out Tag Out. Je past het toe vóór onderhoud of reparatie om machines te beveiligen."},
+{q:"Hoe vaak doe je een visuele inspectie van gereedschap?",opts:["Eens per maand","Eens per week","Vóór elk gebruik","Alleen bij de jaarlijkse keuring"],ans:2,exp:"Visuele inspectie doe je vóór elk gebruik."},
+{q:"Wie mag een steiger opbouwen, wijzigen of afbreken?",opts:["Elke medewerker met VCA-diploma","Alleen een bevoegd persoon (steigerinspecteur)","Iedereen mits voorzichtig","De projectleider"],ans:1,exp:"Steigers mogen alleen worden opgebouwd door een bevoegd persoon. Dit is wettelijk vastgelegd."},
+{q:"Wat is de minimale breedte van een steigervloer?",opts:["0,3 meter","0,6 meter","1,0 meter","1,2 meter"],ans:1,exp:"Een steigervloer moet minimaal 0,6 meter breed zijn."},
+{q:"Slijpschijf zonder zichtbare maximale omloopsnelheid — wat doe je?",opts:["Op lage snelheid testen","De schijf niet gebruiken tot de snelheid is achterhaald","Gewoon gebruiken","Snelheid met 20% verlagen"],ans:1,exp:"Nooit gebruiken als de maximale snelheid onbekend is. Een te snel draaiende schijf kan barsten."},
+{q:"Na welke situatie moet een arbeidsmiddel altijd opnieuw gekeurd worden?",opts:["Na een week ongebruikt","Na een incident of val","Na een natte dag","Na elke productiewisseling"],ans:1,exp:"Na een incident of val moet een arbeidsmiddel altijd opnieuw worden gekeurd."}
+]},
+{id:'b4',ch:'b',title:'Specifieke werkzaamheden',desc:'Werken op hoogte, besloten ruimten, graafwerk, hijsen',
+lesson:`<div class="lesson-card"><h3>B4 — Specifieke werkzaamheden & omstandigheden</h3>
+<h4>Werken op hoogte</h4>
+<ul><li>Valbeveiliging verplicht vanaf <strong>2,5 meter</strong></li>
+<li>Voorkeur: <strong>collectieve beveiliging</strong> (leuningen, vangnetten, steigers)</li>
+<li>Individuele beveiliging (harnas) alleen als collectief niet mogelijk</li>
+<li>Ankerpunt: minimaal <strong>10 kN</strong> belastbaar</li>
+<li>Ladder: 4:1-verhouding, minimaal 1 m uitsteken, nooit top twee sporten</li></ul>
+<h4>Besloten ruimten</h4>
+<ul><li>Definitie: beperkte toegang, niet bedoeld voor continu verblijf, risico op gevaarlijke atmosfeer</li>
+<li>Gevaren: zuurstofgebrek (&lt;19,5% O₂), giftige gassen (H₂S, CO), explosieve mengsels</li>
+<li>Verplicht: <strong>werkvergunning</strong>, atmosfeermeting vóór én tijdens, aangewezen <strong>wacht</strong> buiten</li>
+<li>Wacht mag de ruimte NOOIT betreden om te redden — alarmeer eerst 112</li></ul>
+<div class="callout callout-red"><div class="callout-title">H₂S — Waterstofsulfide</div>H₂S is zwaarder dan lucht. Bij hoge concentratie ruik je het NIET meer. Al bij 100 ppm bewusteloosheid binnen minuten.</div>
+<h4>Graafwerk</h4>
+<ul><li>Altijd eerst <strong>KLIC-melding</strong> doen (Kabels en Leidingen Informatie Centrum)</li>
+<li>Beschoeiing of talud bij diepte &gt; 1,25 m</li>
+<li>Werkmaterieel op minimaal 0,6 m afstand van de rand</li></ul>
+<h4>Hijswerkzaamheden</h4>
+<ul><li>Werkgebied onder de last altijd vrijhouden van personen</li>
+<li>Draagvermogen hijsmiddel controleren vóór gebruik</li></ul>
+<div class="callout callout-green"><div class="callout-title">Werkvergunning</div>Voor besloten ruimten, graven dieper dan 1,25 m en hijswerkzaamheden is altijd een werkvergunning vereist.</div></div>`,
+questions:[
+{q:"Vanaf welke hoogte is valbeveiliging verplicht?",opts:["1 meter","2,5 meter","5 meter","10 meter"],ans:1,exp:"Valbeveiliging is verplicht vanaf 2,5 meter. Collectieve beveiliging heeft altijd de voorkeur."},
+{q:"Wat moet je doen vóór graafwerkzaamheden?",opts:["De gemeente bellen","Een KLIC-melding doen","Een werkvergunning aanvragen bij de opdrachtgever","De brandweer inlichten"],ans:1,exp:"Vóór grondroeren doe je altijd een KLIC-melding om te weten waar kabels en leidingen liggen."},
+{q:"Een wacht staat buiten een besloten ruimte. De medewerker binnenin raakt bewusteloos. Wat doet de wacht?",opts:["Zelf de ruimte ingaan","112 bellen en wachten op de hulpdiensten — NIET zelf ingaan","De werkvergunning intrekken","Harder roepen"],ans:1,exp:"De wacht mag de besloten ruimte NOOIT zelf betreden. Alarmeer 112 en wacht op gespecialiseerde hulp."},
+{q:"Wat is de 4:1-verhouding bij een ladder?",opts:["4 meter ladder per 1 meter hoogte","1 meter afstand van de muur per 4 meter ladderhoogte","4 minuten werken per 1 minuut rust","1 persoon per 4 meter ladder"],ans:1,exp:"De 4:1-verhouding: 1 meter afstand van de muur per 4 meter ladderhoogte."},
+{q:"Wat is het gevaar van H₂S in een rioolput?",opts:["Zwaarder dan lucht, reukloos bij hoge concentraties en extreem giftig","Lichter dan lucht en zuurstofgebrek","Brandbaar maar niet giftig","Alleen irritatie bij langdurig contact"],ans:0,exp:"H₂S is zwaarder dan lucht, bij hoge concentraties verlies je je reukvermogen, en het is extreem giftig."},
+{q:"Tot welke diepte mag je onbeschoeid graven?",opts:["0,5 meter","1,25 meter","2 meter","3 meter"],ans:1,exp:"Tot 1,25 meter diepte mag je graven zonder beschoeiing, bij stabiele grond. Dieper: beschoeiing verplicht."}
+]},
+{id:'c1',ch:'c',title:'Gevaarlijke stoffen',desc:'GHS/CLP, VIB, MAC-waarden, asbest, blootstelling',
+lesson:`<div class="lesson-card"><h3>C1 — Gevaarlijke stoffen</h3>
+<h4>GHS / CLP — Gevaarspictogrammen</h4>
+<table class="def-table">
+<tr><td>Vlam</td><td>Brandbaar / ontvlambaar</td></tr>
+<tr><td>Doodshoofd</td><td>Acuut toxisch (giftig)</td></tr>
+<tr><td>Uitroepteken</td><td>Irriterend, sensibiliserend</td></tr>
+<tr><td>Gezondheidsgevaar</td><td>Kankerverwekkend, mutageen</td></tr>
+<tr><td>Milieu</td><td>Milieugevaarlijk</td></tr>
+<tr><td>Vlam over cirkel</td><td>Oxiderend</td></tr>
+<tr><td>Bom</td><td>Explosief</td></tr>
+<tr><td>Gasfles</td><td>Gas onder druk</td></tr>
+<tr><td>Corrosie (uitgevreten hand)</td><td>Bijtend (huid, metaal)</td></tr></table>
+<h4>Veiligheidsinformatieblad (VIB / SDS)</h4>
+<ul><li>16 rubrieken: samenstelling, gevaren, maatregelen, opslag, transport, EHBO, etc.</li>
+<li>Verplicht aanwezig op de werkplek bij elke gevaarlijke stof</li>
+<li>Altijd raadplegen vóór gebruik van een onbekende stof</li></ul>
+<h4>Grenswaarden</h4>
+<ul><li><strong>MAC-waarde</strong>: Maximaal Aanvaarde Concentratie — grenswaarde voor blootstelling aan stof in de lucht</li>
+<li>Reuk is géén betrouwbare indicator voor gevaar (H₂S verlamt de reukzin bij hoge concentraties)</li></ul>
+<h4>Asbest</h4>
+<ul><li>Aanwezig in gebouwen vóór 1994; bij beschadigd asbest: <em>nooit zelf verwijderen</em></li>
+<li>Asbestvezel inademing veroorzaakt: mesothelioom, longkanker, asbestose</li></ul>
+<h4>Kwartsstof</h4>
+<ul><li>Vrijkomt bij boren, slijpen, afbreken van beton, steen, keramiek</li>
+<li>Veroorzaakt silicose (onomkeerbare longziekte) en longkanker</li>
+<li>Maatregelen: nat werken, lokale afzuiging, stofmasker P3</li></ul>
+<div class="callout callout-amber"><div class="callout-title">Opslag</div>Gevaarlijke stoffen opslaan in goed geventileerde ruimte, in originele verpakking, gescheiden van onverenigbare stoffen.</div></div>`,
+questions:[
+{q:"Wat is een Veiligheidsinformatieblad (VIB)?",opts:["Alleen een lijst met gevaarlijke stoffen","Een 16-puntig document met info over gevaren, maatregelen en opslag","Een jaarlijkse keuring","Een vergunning voor opslag"],ans:1,exp:"Het VIB bevat 16 rubrieken met alle relevante informatie over gevaren, EHBO, PBM, opslag, transport etc."},
+{q:"Waarvoor staat de MAC-waarde?",opts:["Maximum Arbeidscontract","Maximaal Aanvaarde Concentratie — grenswaarde blootstelling lucht","Minimum Arbeidscompensatie","Maximale Asbestconcentratie"],ans:1,exp:"MAC = Maximaal Aanvaarde Concentratie: grenswaarde voor gevaarlijke stof in de ademlucht."},
+{q:"Je treft beschadigd asbesthoudend materiaal aan. Wat doe je?",opts:["Zelf afvoeren met beschermende kleding","Direct stoppen, de ruimte verlaten en een gecertificeerd asbestbedrijf inschakelen","Afdekken met plastic tape","Nat maken en afvoeren"],ans:1,exp:"Beschadigd asbest mag nooit door onbevoegden worden verwijderd. Stop direct en schakel een gecertificeerd bedrijf in."},
+{q:"Welke ziekte veroorzaakt kwartsstof?",opts:["Asbestose","Silicose en longkanker","Legionellose","Loodvergiftiging"],ans:1,exp:"Kwartsstof veroorzaakt silicose (onomkeerbare fibrose) en longkanker."},
+{q:"Is reuk een betrouwbare indicator voor gevaarlijke stoffen?",opts:["Ja, als je het kunt ruiken is er gevaar","Nee, veel gevaarlijke stoffen zijn reukloos of men raakt gewend aan de geur","Ja, maar alleen bij hoge concentraties","Nee, maar alleen bij H₂S"],ans:1,exp:"Reuk is GEEN betrouwbare indicator. CO is reukloos; H₂S verlamt de reukzin bij gevaarlijk hoge concentraties."},
+{q:"Welk GHS-pictogram staat op een bijtende stof?",opts:["Een vlam","Een doodshoofd","Twee afgebrande handen (corrosiesymbool)","Een uitroepteken"],ans:2,exp:"Het corrosiepictogram (uitgevreten hand) geeft aan dat een stof bijtend is."}
+]},
+{id:'c2',ch:'c',title:'Elektriciteit & straling',desc:'NEN 3140, spanningsvrij werken, klassen, straling',
+lesson:`<div class="lesson-card"><h3>C2 — Elektriciteit & straling</h3>
+<h4>NEN 3140</h4>
+<ul><li>Nederlandse norm voor veilig werken aan en met elektrische installaties</li>
+<li>Alleen een <strong>vakbekwame persoon (VP)</strong> mag werken aan elektrische installaties</li></ul>
+<h4>Procedure spanningsvrij werken (5 stappen)</h4>
+<ol><li>Vrijschakelen (spanningsbron uitschakelen)</li>
+<li>Beveiligen tegen inschakelen (vergrendelen / LOTO)</li>
+<li>Vaststellen dat de installatie spanningsloos is (meten!)</li>
+<li>Aarden en kortsluit (bij hoge spanning)</li>
+<li>Afschermen naburige spanningsvoerende delen</li></ol>
+<div class="callout callout-red"><div class="callout-title">Nooit aannemen</div>Neem nooit aan dat een kabel spanningsloos is. Altijd meten met een gecalibreerd meetinstrument.</div>
+<h4>Veiligheidsklassen elektrisch gereedschap</h4>
+<table class="def-table">
+<tr><td>Klasse I</td><td>Aarding aanwezig (gele/groene draad)</td></tr>
+<tr><td>Klasse II</td><td>Dubbele isolatie (□□ symbool). Geen aarding nodig.</td></tr>
+<tr><td>Klasse III</td><td>Laagspanning (max. 50V). Veiligste klasse.</td></tr></table>
+<h4>Praktische veiligheidsregels</h4>
+<ul><li>Nooit een opgerolde verlengkabel gebruiken — inductie veroorzaakt brandgevaar</li>
+<li>Beschadigde kabel of stekker: direct buiten gebruik nemen</li>
+<li>Buitenshuis: altijd aardlekschakelaar gebruiken</li></ul>
+<h4>Straling</h4>
+<ul><li><strong>Ioniserende straling</strong>: werk alleen met bevoegdheid en dosimeter</li>
+<li><strong>Niet-ioniserende straling</strong>: UV van lasbooglicht (oogbescherming), laserstraling</li></ul></div>`,
+questions:[
+{q:"Welke norm regelt veilig werken aan elektrische installaties?",opts:["NEN 3140","NEN 1010","ISO 9001","ATEX 114"],ans:0,exp:"NEN 3140 is de Nederlandse norm voor veilig werken aan en met elektrische installaties."},
+{q:"Mag je werken aan een kabel als hij er spanningsloos uitziet?",opts:["Ja, als hij niet gloeit","Nee, altijd meten met een gecalibreerd meetinstrument","Ja, als een collega het zegt","Nee, maar na 5 minuten wachten mag het"],ans:1,exp:"Nooit aannemen dat een kabel spanningsloos is. Altijd meten als stap 3 van de procedure."},
+{q:"Wat is het risico van een opgerolde verlengkabel?",opts:["Geen risico","Inductie veroorzaakt warmteopbouw en brandgevaar","De stekker kan loslaten","De kabel wordt slapjes"],ans:1,exp:"Een opgerolde verlengkabel wekt door inductie extra warmte op — brandgevaar. Altijd volledig afrollen."},
+{q:"Wat kenmerkt klasse II elektrisch gereedschap?",opts:["Het heeft een aardingsdraad","Dubbele isolatie — geen aarding nodig (□□ symbool)","Maximale spanning 50V","Waterbestendigheid"],ans:1,exp:"Klasse II heeft dubbele isolatie (□□ symbool). Geen aarding nodig."},
+{q:"Wie mag werken aan een elektrische installatie (NEN 3140)?",opts:["Iedereen met VCA-diploma","Alleen een vakbekwame persoon (VP)","Elke monteur met 2 jaar ervaring","Iedereen mits begeleid"],ans:1,exp:"Alleen een vakbekwame persoon (VP) conform NEN 3140 mag werken aan elektrische installaties."}
+]},
+{id:'c3',ch:'c',title:'Brand & explosie',desc:'Branddriehoek, klassen, blusmiddelen, ATEX',
+lesson:`<div class="lesson-card"><h3>C3 — Brand & explosie</h3>
+<h4>De branddriehoek</h4>
+<p>Brand ontstaat als <strong>drie elementen</strong> gelijktijdig aanwezig zijn: <strong>zuurstof + brandstof + ontstekingsenergie</strong>. Verwijder één element en de brand dooft.</p>
+<h4>Brandklassen en blusmiddelen</h4>
+<table class="def-table">
+<tr><td>Klasse A — vaste stoffen</td><td>Hout, papier — water, schuim, poeder</td></tr>
+<tr><td>Klasse B — vloeistoffen</td><td>Benzine, olie — CO₂, schuim, poeder</td></tr>
+<tr><td>Klasse C — gassen</td><td>Propaan, aardgas — poeder; gas eerst afsnijden</td></tr>
+<tr><td>Klasse D — metalen</td><td>Magnesium — speciaal D-poeder</td></tr>
+<tr><td>Klasse F — keukenvet</td><td>Speciale F-blusser, NOOIT water</td></tr></table>
+<div class="callout callout-red"><div class="callout-title">Nooit water op B of F</div>Water op brandende vloeistoffen of vet veroorzaakt een explosieve dampwolk. Levensgevaarlijk.</div>
+<h4>ATEX — explosieve atmosferen</h4>
+<ul><li>ATEX = ATmosphères EXplosibles</li>
+<li>Zones: Zone 0/1/2 (gas), Zone 20/21/22 (stof)</li>
+<li>In ATEX-zones: alleen goedgekeurde ATEX-apparatuur gebruiken</li>
+<li>Geen vonkende gereedschappen, mobiele telefoons of open vuur</li></ul>
+<h4>Eerste reactie bij brand</h4>
+<ol><li>Alarm slaan</li><li>Evacueren</li><li>Brand bestrijden (alleen in beginstadium, mits veilig)</li><li>112 bellen</li><li>Wachten bij de verzamelplaats</li></ol></div>`,
+questions:[
+{q:"Welke blusser gebruik je op brandende vloeistoffen (klasse B)?",opts:["Waterblusser","CO₂-blusser of schuimblusser","Zandemmer","D-poeder"],ans:1,exp:"Voor klasse B zijn CO₂ en schuim geschikt. Water is gevaarlijk bij vloeistofbranden."},
+{q:"Wat bestaat de branddriehoek uit?",opts:["Zuurstof + water + warmte","Zuurstof + brandstof + ontstekingsenergie","Stikstof + brandstof + vonk","CO₂ + brandstof + hitte"],ans:1,exp:"De branddriehoek: zuurstof, brandstof en ontstekingsenergie. Verwijder één element en de brand dooft."},
+{q:"Wat is het gevaar van water op een vetbrand (klasse F)?",opts:["Geen extra gevaar","Stoomexplosie — water verdampt explosief en verspreidt het brandende vet","Te langzaam blussen","Bevuilt de werkvloer"],ans:1,exp:"Water op vetbrand veroorzaakt een stoomexplosie. Altijd een speciale F-blusser gebruiken."},
+{q:"Wat betekent ATEX?",opts:["Automatisch Toegangssysteem Explosieruimten","ATmosphères EXplosibles — regelgeving voor explosieve atmosferen","Antistatisch Textiel","Arbeidstoestel Explosiebeveiliging"],ans:1,exp:"ATEX = ATmosphères EXplosibles. Europese richtlijn voor zones met explosierisico."},
+{q:"Je wilt lassen waar gevaarlijke gassen aanwezig kunnen zijn. Wat doe je?",opts:["Gewoon beginnen","Controleer ATEX-zone, ventileer, haal werkvergunning, stel brandwacht aan","Alleen 's ochtends lassen","Extra brandslang meenemen"],ans:1,exp:"Bij lassen nabij gevaarlijke gassen: controleer ATEX, ventileer, werkvergunning, brandwacht aanwezig."}
+]},
+{id:'d1',ch:'d',title:'Ongevallen',desc:'Meldplicht, oorzakenanalyse, bijna-ongelukken, EHBO',
+lesson:`<div class="lesson-card"><h3>D1 — Ongevallen</h3>
+<h4>Definitie typen voorvallen</h4>
+<table class="def-table">
+<tr><td>Bijna-ongeluk</td><td>Ongewenste situatie zonder letsel, maar met potentieel</td></tr>
+<tr><td>Arbeidsongeval</td><td>Ongewenst voorval tijdens het werk dat leidt tot letsel</td></tr>
+<tr><td>Ernstig arbeidsongeval</td><td>Dodelijk, ziekenhuisopname of blijvend letsel</td></tr></table>
+<h4>Meldplicht</h4>
+<ul><li><strong>Ernstige arbeidsongevallen</strong>: direct melden bij de <strong>NLA</strong></li>
+<li>Intern melden bij leidinggevende en/of preventiemedewerker</li>
+<li>Bijna-ongelukken: intern melden — niet aan NLA maar wél registreren</li></ul>
+<h4>Oorzakenanalyse</h4>
+<ul><li><strong>Directe oorzaak</strong>: de handeling/conditie die direct leidde tot het incident</li>
+<li><strong>Basisoorzaak</strong>: de achterliggende organisatorische factor</li></ul>
+<h4>Incidentregistratie bevat minimaal</h4>
+<ul><li>Datum, tijdstip, locatie</li>
+<li>Betrokken personen en getuigen</li>
+<li>Omschrijving van het incident</li>
+<li>Oorzaak (alle niveaus)</li>
+<li>Correctieve maatregelen en verantwoordelijke</li></ul>
+<div class="callout callout-blue"><div class="callout-title">Jouw rol als VOL</div>Bespreek bijna-ongelukken actief in de toolboxmeeting. Dit vergroot bewustwording en is de meest effectieve preventie.</div></div>`,
+questions:[
+{q:"Aan wie meldt de werkgever een ernstig arbeidsongeval (met ziekenhuisopname)?",opts:["De verzekeraar","De Nederlandse Arbeidsinspectie (NLA)","De gemeente","De Arbo-dienst"],ans:1,exp:"Ernstige arbeidsongevallen (dodelijk, ziekenhuisopname, blijvend letsel) direct melden bij de NLA."},
+{q:"Waarom zijn bijna-ongelukken belangrijk om te melden?",opts:["Ze hoeven niet gemeld want er is geen schade","Ze geven inzicht in gevaren voordat een echt ongeluk gebeurt","Ze zijn alleen relevant voor de verzekeraar","Ze hoeven alleen bij meer dan 3 per maand gemeld"],ans:1,exp:"Bijna-ongelukken zijn het 'onzichtbare deel van de ijsberg'. Analyseren en aanpakken voorkomt ernstigere incidenten."},
+{q:"Wat is de directe oorzaak van een incident?",opts:["De systeemfout achter het probleem","De handeling of conditie die het incident direct veroorzaakte","De schuld van de werkgever","Slechte weersomstandigheden"],ans:1,exp:"De directe oorzaak is de handeling/toestand die het incident onmiddellijk veroorzaakte."},
+{q:"Welke informatie staat minimaal in een incidentregistratie?",opts:["Alleen naam en datum","Datum, locatie, betrokkenen, omschrijving, oorzaak en correctieve maatregelen","Alleen de oorzaak","Naam van de schuldig bevonden medewerker"],ans:1,exp:"Een volledige registratie bevat: datum, locatie, betrokkenen, omschrijving, oorzaakanalyse en correctieve maatregelen."},
+{q:"Hoe moet een bijna-ongeluk worden gemeld?",opts:["Helemaal niet","Direct bij de NLA","Intern bij de leidinggevende en/of preventiemedewerker","Anoniem via intranet"],ans:2,exp:"Bijna-ongelukken meld je intern — bij de leidinggevende. Ze hoeven niet bij de NLA maar moeten wél worden geregistreerd."}
+]},
+{id:'d2',ch:'d',title:'Noodsituaties',desc:'Noodprocedures, ontruiming, eerste hulp, verzamelplaats',
+lesson:`<div class="lesson-card"><h3>D2 — Noodsituaties</h3>
+<p>Als leidinggevende ben jij verantwoordelijk voor de veilige afhandeling van noodsituaties binnen jouw team.</p>
+<h4>Actie bij brand</h4>
+<ol><li><strong>Alarm slaan</strong></li>
+<li><strong>Evacueren</strong> — begeleid jouw team via de vluchtroutes</li>
+<li><strong>Brand bestrijden</strong> — alleen in beginstadium, mits veilig</li>
+<li><strong>112 bellen</strong></li>
+<li><strong>Wachten bij de verzamelplaats</strong> — aanwezigheid controleren, niemand mag terug</li></ol>
+<h4>Ontruimingsplan</h4>
+<ul><li>Elk bedrijf is verplicht een ontruimingsplan te hebben</li>
+<li>Vluchtroutes en verzamelplaats moeten bekend zijn bij alle medewerkers</li>
+<li>Minimaal 1x per jaar een ontruimingsoefening</li></ul>
+<h4>Actie bij arbeidsongeval met letsel</h4>
+<ol><li>Veiligheid waarborgen</li>
+<li>Eerste hulp verlenen (of BHV'er alarmeren)</li>
+<li>112 bellen bij ernstig letsel</li>
+<li>Leidinggevende informeren</li>
+<li>Incident documenteren — locatie bewaren voor onderzoek</li></ol>
+<div class="callout callout-red"><div class="callout-title">Let op</div>Bij een ernstig arbeidsongeval mag de locatie NIET worden veranderd voordat de NLA toestemming heeft gegeven. Dit is wettelijk vereist.</div>
+<h4>Specifieke noodsituaties</h4>
+<ul><li><strong>Gaslek</strong>: ontruimen, geen lichten aan/uit, ramen open, 112 bellen</li>
+<li><strong>Persoon in besloten ruimte bewusteloos</strong>: NIET zelf ingaan — 112 bellen</li>
+<li><strong>Elektrocutie</strong>: NIET aanraken — eerst stroom uitschakelen</li></ul></div>`,
+questions:[
+{q:"Wat is de juiste volgorde bij brand?",opts:["Blusen → alarmeren → evacueren","Evacueren → blusen → melding","Alarm slaan → evacueren → brand bestrijden (indien veilig) → 112 bellen","Melden → wachten → evacueren"],ans:2,exp:"Alarm slaan → evacueren → brand bestrijden (alleen beginstadium) → 112 bellen → wachten bij verzamelplaats."},
+{q:"Iemand is geëlektrocuteerd en raakt de stroomvoerende kabel. Wat doe je eerst?",opts:["Direct eerste hulp verlenen","De stroom uitschakelen vóór je de persoon aanraakt","Aan de armen trekken","Direct 112 bellen en wachten"],ans:1,exp:"NOOIT een slachtoffer van elektrocutie aanraken zolang ze in contact zijn met de stroombron. Eerst stroom uitschakelen."},
+{q:"Wat is verplicht bij het ontruimingsplan?",opts:["Alleen de brandweer hoeft het te weten","Alle medewerkers moeten de vluchtroutes en verzamelplaats kennen","Het hoeft alleen bij de ingang gepost","Alleen BHV'ers hoeven het te kennen"],ans:1,exp:"Alle medewerkers moeten de vluchtroutes en verzamelplaats kennen. Oefening minimaal 1x per jaar verplicht."},
+{q:"Mag de locatie van een ernstig arbeidsongeval direct worden opgeruimd?",opts:["Ja, veiligheid gaat voor","Nee, de locatie mag niet veranderd worden voordat de NLA toestemming geeft","Ja, als de BHV'er aanwezig is geweest","Ja, na fotodocumentatie"],ans:1,exp:"De locatie moet bewaard worden voor NLA-onderzoek. Niet veranderen of opruimen zonder toestemming."},
+{q:"Er is een gaslek. Wat is de EERSTE actie?",opts:["Lichten uitdoen","Het gebouw ontruimen — niemand mag lichten aan- of uitzetten","De gasleiding afsluiten","Ramen en deuren sluiten"],ans:1,exp:"Bij een gaslek: direct ontruimen. Niemand mag lichten aan/uitzetten (vonkrisico). Ramen open, 112 bellen."},
+{q:"Hoe controleer je na evacuatie of jouw team aanwezig is?",opts:["Afwachten tot iedereen zichzelf meldt","Aanwezigheid controleren via de aanwezigheidslijst en rapporteren aan BHV-coördinator","Terugkijken in het gebouw","Wachten op de brandweer"],ans:1,exp:"Na evacuatie controleer je de aanwezigheidslijst en rapporteer je aan de BHV-coördinator."}
+]}
+];
+
+const CARDS=[
+{cat:'a',q:'Wat staat VCA voor?',a:'Veiligheid, Gezondheid en Milieu Checklist Aannemers. Systeem voor veiligheidscertificering van bedrijven en medewerkers bij risicovolle werkzaamheden.'},
+{cat:'a',q:'Wie beheert het VCA-systeem?',a:'De SSVV — Stichting Samenwerken voor Veiligheid.'},
+{cat:'a',q:'Wat zijn de drie VCA-bedrijfsniveaus?',a:'<ul><li>VCA* — directe VGM-zorg op de werkvloer (kleine aannemers)</li><li>VCA** — inclusief veiligheidsstructuren (grote aannemers)</li><li>VCA-P — aanvullend op VCA** voor de petrochemie</li></ul>'},
+{cat:'a',q:'Wat is het verschil tussen B-VCA en VOL-VCA?',a:'B-VCA is voor operationele medewerkers (uitvoerend werk). VOL-VCA is voor operationeel leidinggevenden die leiding geven aan operationele medewerkers.'},
+{cat:'a',q:'Wat regelt de Arbowet?',a:'Veilige en gezonde arbeidsomstandigheden. Bepaalt rechten en plichten van werkgever en werknemer.'},
+{cat:'a',q:'Wanneer stelt de NLA een onderzoek in?',a:'Bij een ernstig arbeidsongeval met dodelijke afloop, ziekenhuisopname of blijvend letsel.'},
+{cat:'a',q:'Welke maatregelen kan de NLA nemen?',a:'<ul><li>Werk stilleggen bij ernstig gevaar</li><li>Eis tot naleving stellen</li><li>Proces-verbaal opmaken</li><li>Boeterapport opstellen</li><li>Waarschuwing geven</li></ul>'},
+{cat:'a',q:'Wat zijn de 5 kernverplichtingen van de werkgever?',a:'<ul><li>RI&amp;E opstellen en bijhouden</li><li>Preventiemedewerker aanstellen</li><li>Voorlichting en opleiding geven</li><li>PBM beschikbaar stellen</li><li>Toezicht houden en aanwijzingen geven</li></ul>'},
+{cat:'a',q:'Wat zijn de verplichtingen van de werknemer?',a:'<ul><li>Zorg dragen voor eigen veiligheid en die van anderen</li><li>PBM correct gebruiken</li><li>Gevaren direct melden</li><li>Meewerken aan veiligheidsbeleid</li><li>Beveiligingen niet verwijderen</li></ul>'},
+{cat:'a',q:'Welk recht heeft een werknemer bij dreigend gevaar?',a:'Het recht op werkonderbreking — stoppen met het werk en zichzelf in veiligheid brengen. Wettelijk verankerd in de Arbowet.'},
+{cat:'a',q:'Wat is een RI&amp;E?',a:'Risico-Inventarisatie &amp; Evaluatie — verplicht document voor elk bedrijf met alle gevaren en een Plan van Aanpak.'},
+{cat:'a',q:'Wat is een Plan van Aanpak?',a:'Document bij de RI&amp;E dat beschrijft welke maatregelen worden genomen, door wie, met welke middelen en binnen welke termijn.'},
+{cat:'a',q:'Wat is een V&amp;G-jaarplan?',a:'Jaarlijks uitvoeringsplan voor verbetering van arbeidsomstandigheden met doelstellingen, maatregelen en termijnen.'},
+{cat:'a',q:'Wanneer is een V&amp;G-plan verplicht?',a:'Als meerdere werkgevers tegelijk op dezelfde locatie werken.'},
+{cat:'a',q:'Wat zijn de VGM-taken van de leidinggevende vóór het werk?',a:'<ul><li>Toolboxmeetings organiseren</li><li>Meewerken aan RI&amp;E/TRA</li><li>Nagaan of werknemers bekwaam en geïnformeerd zijn</li><li>Nieuwe medewerkers begeleiden</li></ul>'},
+{cat:'a',q:'Wat zijn de VGM-taken van de leidinggevende tijdens het werk?',a:'<ul><li>PBM en arbeidsmiddelen controleren</li><li>Nagaan of instructies worden begrepen en opgevolgd</li><li>Toezicht houden</li><li>Veiligheidsinspecties uitvoeren</li></ul>'},
+{cat:'a',q:'Wat is de formule voor risico?',a:'Risico = kans × effect. Hoe groter de kans en hoe ernstiger de gevolgen, hoe hoger het risico.'},
+{cat:'a',q:'Noem de 4 stappen van de arbeidshygiënische strategie.',a:'<ol><li>Bronaanpak (eliminatie of substitutie)</li><li>Collectieve maatregelen</li><li>Individuele maatregelen</li><li>PBM</li></ol>'},
+{cat:'a',q:'Waarom staan PBM als laatste in de AHS?',a:'PBM beschermen alleen de drager — ze lossen het gevaar niet op. Ze zijn de minst effectieve maatregel.'},
+{cat:'a',q:'Wat is een LMRA en wanneer doe je hem?',a:'Laatste Minuut Risico Analyse — korte check vóór aanvang van een taak, na een pauze, bij veranderende omstandigheden.'},
+{cat:'a',q:'Wat zijn de 4 LMRA-vragen?',a:'<ol><li>Wat moet ik doen?</li><li>Wat zijn de risicos?</li><li>Welke maatregelen moeten getroffen zijn?</li><li>Zijn de maatregelen getroffen — kan ik veilig beginnen?</li></ol>'},
+{cat:'a',q:'Wat is een TRA?',a:'Taak Risico Analyse — vóór de werkzaamheden door de leidinggevende samen met medewerkers opgesteld.'},
+{cat:'a',q:'Wanneer moet een TRA worden opgesteld?',a:'<ul><li>Als er geen procedure bestaat voor de taak</li><li>Bij nieuwe projecten of machines</li><li>Bij verbouw en nieuwbouw</li><li>Bij inzet van stagiairs of uitzendkrachten</li></ul>'},
+{cat:'a',q:'Wat zijn de 5 fasen van de dominotheorie?',a:'<ol><li>Achtergrondfactoren</li><li>Menselijk falen</li><li>Onveilige handeling of situatie</li><li>Ongeval</li><li>Letsel en/of schade</li></ol>'},
+{cat:'a',q:'Wat beschrijft het ijsbergmodel?',a:'Voor elk ernstig arbeidsongeval zijn er gemiddeld 29 lichte ongelukken en 300 bijna-ongelukken.'},
+{cat:'a',q:'Wat zijn de 5 stappen van de toolboxmeeting (5-V methode)?',a:'<ol><li>Voorbereiden</li><li>Vereenvoudigen</li><li>Verpersoonlijken</li><li>Vertonen</li><li>Voorschrijven</li></ol>'},
+{cat:'a',q:'Hoe documenteer je een toolboxmeeting?',a:'Met een aanwezigheidslijst en registratie van het besproken onderwerp en gemaakte afspraken.'},
+{cat:'a',q:'Wat staat er in een werkvergunning?',a:'Taakomschrijving, locatie, risicos, maatregelen, verantwoordelijke personen, PBM, geldigheidsduur en noodcontacten.'},
+{cat:'b',q:'Wat is good housekeeping?',a:'Werkplek schoon en netjes houden. Voorkomt incidenten (struikelen), vervuiling en materiaalkwijtraken.'},
+{cat:'b',q:'Wat is het maximale gewicht dat je in je eentje mag tillen?',a:'Maximaal 23 kg (wettelijke richtlijn). Gebruik hulpmiddelen bij zwaardere lasten.'},
+{cat:'b',q:'Wat zijn de 6 groepen signaleringsborden?',a:'<ol><li>Verbodsbord (rond, rood)</li><li>Gebodsbord (rond, blauw)</li><li>Waarschuwingsbord (driehoek, geel)</li><li>Veiligheidsvoorziening (groen)</li><li>Brandbestrijding (rood vierkant)</li><li>Mededelingenbord (blauw)</li></ol>'},
+{cat:'b',q:'Vanaf welke geluidsterkte gehoorbescherming beschikbaar stellen?',a:'Vanaf 80 dB(A) dagelijks gemiddeld is de werkgever verplicht gehoorbescherming beschikbaar te stellen.'},
+{cat:'b',q:'Vanaf welke geluidsterkte gehoorbescherming verplicht dragen?',a:'Vanaf 85 dB(A) dagelijks gemiddeld is het dragen verplicht.'},
+{cat:'b',q:'Twee bronnen van elk 80 dB(A) samen — hoeveel dB(A)?',a:'83 dB(A). Twee gelijke bronnen geven +3 dB(A) door het logaritmische effect.'},
+{cat:'b',q:'Wat zijn witte vingers en waardoor ontstaan ze?',a:'Witte vingers ontstaan doordat trillingen van gereedschappen de kleine bloedvaatjes in de vingers aantasten, waardoor de vingers wit kleuren.'},
+{cat:'b',q:'Wat is LOTOTO en wanneer pas je het toe?',a:'Lock Out — Tag Out — Try Out. Vóór elk onderhoud of reparatie aan machines: uitschakelen, vergrendelen, labelen en testen.'},
+{cat:'b',q:'Noem de 5 stappen van LOTOTO.',a:'<ol><li>Zet uit</li><li>Vergrendel (slot plaatsen)</li><li>Breng tag aan (naam, datum, reden)</li><li>Laat bevoegde controleren</li><li>Test (écht uitstaat?)</li></ol>'},
+{cat:'b',q:'Wat is de line of fire?',a:'De gevarenzone rondom een draaiende machine waar je risico loopt door bewegende delen, vallende objecten of vrijkomende energie.'},
+{cat:'b',q:'Welke P-filterklassen zijn er?',a:'P1 — hinderlijk stof. P2 — schadelijk stof. P3 — giftig stof.'},
+{cat:'b',q:'Wanneer gebruik je onafhankelijke adembescherming?',a:'Als het zuurstofpercentage minder dan 19% is, of bij grote/onbekende concentraties gevaarlijke stoffen.'},
+{cat:'b',q:'Wanneer moet een veiligheidshelm worden vervangen?',a:'Na een klap, val of beschadiging — ook zonder zichtbare schade. En als de gebruiksperiode is verstreken.'},
+{cat:'b',q:'Wanneer mag je geen handschoenen dragen?',a:'Bij gevaar voor gegrepen worden door draaiende machinedelen — de handschoen kan meegetrokken worden.'},
+{cat:'b',q:'Wat zijn S1, S2 en S3 veiligheidsschoenen?',a:'S1 — stalen neus, antistatisch. S2 — S1 + waterbestendig bovenleer. S3 — S2 + doorprikbestendige tussenzool.'},
+{cat:'b',q:'Wat is de functie van een dodemansknop?',a:'Zorgt dat aangedreven handgereedschap direct stopt zodra de gebruiker het bedieningsmiddel loslaat.'},
+{cat:'b',q:'Wat is een nullastschakelaar?',a:'Voorkomt dat een machine automatisch herstart nadat de spanning na een stroomuitval terugkeert.'},
+{cat:'b',q:'Vanaf welke hoogte is valbeveiliging verplicht?',a:'Vanaf 2,5 meter boven de vloer. Collectieve beveiliging heeft altijd voorkeur.'},
+{cat:'b',q:'Welke regels gelden bij het gebruik van een ladder?',a:'<ul><li>Max. stahoogte: 5 m</li><li>Max. statijd: 2 uur</li><li>Hoek 75° — verhouding 1:4</li><li>Min. 1 m uitsteken boven uitstapplaats</li><li>3 contactpunten, gezicht naar de ladder</li></ul>'},
+{cat:'b',q:'Wie mag een steiger opbouwen, wijzigen of afbreken?',a:'Alleen een bevoegde steigerbouwer. Na opbouw wordt een steigerkaart aangebracht met max. belasting en keuringsdatum.'},
+{cat:'b',q:'Wat zijn de eisen vóór betreding van een besloten ruimte?',a:'<ul><li>O₂ minimaal 19%</li><li>Explosief gas &lt;10% LEL</li><li>Giftige stoffen beneden grenswaarde</li><li>Geldige werkvergunning</li><li>Mangatwacht aanwezig</li></ul>'},
+{cat:'b',q:'Wat zijn de gevaren in een besloten ruimte?',a:'<ul><li>Zuurstofgebrek (&lt;19% O₂)</li><li>Giftige gassen: CO en H₂S</li><li>Explosieve mengsels: methaan</li><li>Verstikking door inerte gassen (stikstof)</li></ul>'},
+{cat:'b',q:'Wat zijn de taken van de mangatwacht?',a:'<ul><li>Permanent buiten de ruimte aanwezig</li><li>Voortdurend communiceren met persoon binnenin</li><li>Hulpdiensten alarmeren bij gevaar</li><li>Nooit zelf de ruimte betreden</li></ul>'},
+{cat:'c',q:'Noem de GHS-pictogrammen en hun betekenis.',a:'<ul><li>Schedel/botten — giftig</li><li>Vlammetje — ontvlambaar</li><li>Uitroepteken — schadelijk/irriterend</li><li>Uitgevreten hand — corrosief</li><li>Gezondheidsgevaar — kankerverwekkend</li><li>Milieu — milieugevaarlijk</li><li>Bom — explosief</li><li>Vlam/cirkel — oxiderend</li><li>Gasfles — gassen onder druk</li></ul>'},
+{cat:'c',q:'Wat is een VIB?',a:'Veiligheidsinformatieblad — verplicht document met 16 rubrieken: gevaren, samenstelling, EHBO, brandbestrijding, opslag, PBM etc.'},
+{cat:'c',q:'Wat is een MAC-waarde?',a:'Maximaal Aanvaarde Concentratie — de maximale toelaatbare concentratie van een gevaarlijke stof in de werklucht, gemiddeld over 8 uur.'},
+{cat:'c',q:'Waarom mag je nooit vertrouwen op je reukzin bij gevaarlijke stoffen?',a:'Veel gevaarlijke stoffen zijn reukloos (CO). H₂S verlamt de reukzin bij hoge concentraties.'},
+{cat:'c',q:'Wat zijn de 4 blootstellingsroutes?',a:'<ol><li>Inademing — meest voorkomend en gevaarlijk</li><li>Huidcontact en resorptie</li><li>Inslikken via besmette handen</li><li>Via wondjes direct in de bloedbaan</li></ol>'},
+{cat:'c',q:'Wat is het verschil tussen acute en chronische vergiftiging?',a:'Acuut: snel effect (bijv. CO). Chronisch: pas na langdurige blootstelling merkbaar (bijv. asbest, oplosmiddelen).'},
+{cat:'c',q:'Wat is een carcinogene, mutagene en teratogene stof?',a:'Carcinogeen = kankerverwekkend. Mutageen = veroorzaakt erfelijke veranderingen. Teratogeen = beschadigt de ongeboren vrucht.'},
+{cat:'c',q:'Wat doe je bij vermoeden van asbest?',a:'<ol><li>Werk direct stilleggen</li><li>Gebied afzetten</li><li>Onafhankelijk laboratorium laten bemonsteren</li><li>Bij bevestiging: gecertificeerd bedrijf inschakelen</li></ol>'},
+{cat:'c',q:'Welke ziekten veroorzaakt asbest?',a:'Asbestose (stoflongziekte), asbestlongkanker en mesothelioom.'},
+{cat:'c',q:'Wat is het gevaar van CO (koolmonoxide)?',a:'Reukloos en kleurloos. Bindt aan hemoglobine en blokkeert zuurstoftransport. Al bij kleine concentraties dodelijk.'},
+{cat:'c',q:'Wat zijn gevaarlijke eigenschappen van kwartsstof?',a:'Vrijkomend bij zagen/breken van steen. Bij langdurige inademing: silicose en longkanker.'},
+{cat:'c',q:'Wat zijn de kleurcodes van gascilinders?',a:'<ul><li>Wit/blauw — zuurstof</li><li>Zwart — stikstof</li><li>Grijs — CO₂</li><li>Groen — lucht/argon</li><li>Kastanjebruin — acetyleen</li><li>Rood — waterstof</li></ul>'},
+{cat:'c',q:'Wanneer is zuurstofconcentratie te laag of te hoog?',a:'Te laag: &lt;19% (onafhankelijke adembescherming nodig). Te hoog: &gt;21% door lekkage — verhoogd brandgevaar. Normaal is 21%.'},
+{cat:'c',q:'Wat zijn de gevaren van elektriciteit?',a:'<ul><li>Elektrische schok — al bij 30 mA kans op hartstilstand</li><li>Vlamboog bij kortsluiting</li><li>Brand door overbelasting</li></ul>'},
+{cat:'c',q:'Wat is veilige spanning en wanneer verplicht?',a:'50V wisselspanning of 120V gelijkspanning. Verplicht in nauwe, geleidende of vochtige ruimten. In ziekenhuizen en zwembaden: 12V.'},
+{cat:'c',q:'Wat zijn de kwalificaties voor elektrotechnisch werk?',a:'<ul><li>Leek — geen bevoegdheid</li><li>VOP — eenvoudige taken onder toezicht VP</li><li>VP (Vakbekwaam Persoon) — mag aan onder spanning staande installaties werken</li></ul>'},
+{cat:'c',q:'Wat doet een aardlekschakelaar en wat niet?',a:'Schakelt spanning af bij lekstroom &gt;30 mA. Beschermt NIET tegen overstroom, kortsluiting of opwarming van kabels.'},
+{cat:'c',q:'Waarom is een opgerolde verlengkabel gevaarlijk?',a:'Door inductie bouwt de kabel hitte op in de spoel — brandgevaar. Altijd volledig uitrollen.'},
+{cat:'c',q:'Wat is de branddriehoek?',a:'Brand heeft drie elementen nodig: zuurstof + brandbare stof + ontstekingsbron. Verwijder één element en de brand dooft.'},
+{cat:'c',q:'Welke brandklassen zijn er?',a:'<ul><li>A — vaste stoffen (hout, papier)</li><li>B — vloeistoffen (benzine)</li><li>C — gassen (propaan)</li><li>D — metalen (magnesium)</li><li>F — keukenvet</li></ul>'},
+{cat:'c',q:'Welk blusmiddel bij klasse A, B en elektra?',a:'A — water, schuim of poeder. B — CO₂ of schuim (NOOIT water). Elektra — CO₂ of aangepast schuim.'},
+{cat:'c',q:'Waarom mag je NOOIT water gebruiken op klasse B brand?',a:'Brandende vloeistoffen spatten uiteen bij contact met water — steekvlam. De brand verspreidt zich.'},
+{cat:'c',q:'Wat doe je bij brand?',a:'<ol><li>Zorg voor eigen veiligheid</li><li>Meld de brand (intern + 112)</li><li>Waarschuw mensen</li><li>Sluit ramen en deuren</li><li>Breng mensen in veiligheid</li><li>Blus als het veilig kan</li></ol>'},
+{cat:'c',q:'Hoe lang koelen bij brandwonden?',a:'10 tot 20 minuten met lauw stromend leidingwater. Koud water geeft aanvullende weefselschade.'},
+{cat:'d',q:'Wat is het verschil tussen incident, bijna-ongeluk en arbeidsongeval?',a:'Incident: ongewenste gebeurtenis. Bijna-ongeluk: geen schade maar had er wel kunnen zijn. Arbeidsongeval: met schade of letsel.'},
+{cat:'d',q:'Welke arbeidsongevallen meldt de werkgever direct bij de NLA?',a:'Dodelijke afloop, ziekenhuisopname en blijvend letsel.'},
+{cat:'d',q:'Hoe handel je bij een arbeidsongeval?',a:'<ol><li>Meld bij de direct leidinggevende</li><li>Begeleid slachtoffer naar medische dienst</li><li>Neem maatregelen om herhaling te voorkomen</li></ol>'},
+{cat:'d',q:'Noem de 5 stappen van incidentenonderzoek.',a:'<ol><li>Documenteer de situatie</li><li>Verzamel feiten</li><li>Interview slachtoffers en getuigen</li><li>Analyseer oorzaken</li><li>Rapporteer met aanbevelingen</li></ol>'},
+{cat:'d',q:'Zoek je bij incidentenonderzoek naar schuldigen?',a:'Nee — altijd naar oorzaken. Doel is herhaling voorkomen door structurele maatregelen.'},
+{cat:'d',q:'Noem de 6 evacuatiestappen.',a:'<ol><li>Stop werk</li><li>Volg instructies opdrachtgever</li><li>Ga naar de verzamelplaats</li><li>Gebruik nooit de lift</li><li>Evacueer dwars op de windrichting</li><li>Meld je aan bij de verzamelplaats</li></ol>'},
+{cat:'d',q:'Wie mag verklaren dat een noodsituatie is beëindigd?',a:'Alleen het hoofd van de noodorganisatie.'},
+{cat:'d',q:'Wat zijn de drie BHV-taken?',a:'<ol><li>Eerste hulp verlenen</li><li>Evacueren van werknemers</li><li>Beginnen met blussen van beginnende brand</li></ol>'},
+{cat:'d',q:'Hoe vaak is een evacuatieoefening wettelijk verplicht?',a:'Minimaal één keer per jaar, waarbij iedereen deelneemt.'},
+{cat:'d',q:'Wat staat er in het evacuatieplan?',a:'Wanneer/hoe/door wie gealarmeerd wordt, welke waarschuwingsmiddelen aanwezig zijn, plattegrond met nooduitgangen en verzamelplaatsen.'},
+{cat:'d',q:'Wat moet worden vastgelegd bij carcinogene stoffen?',a:'Welke stoffen, door wie, hoe lang en wanneer, welke maatregelen genomen en gemeten blootstelling.'},
+{cat:'e',q:'Wat betekent aarden?',a:'Geleidend verbinden van een object met de aarde zodat bij een defect de elektrische spanning wegvloeit naar de aarde in plaats van door een persoon.'},
+{cat:'e',q:'Wat is arbeidshygiëne?',a:'De zorg voor een gezonde werkomgeving. Omvat signaleren, meten en beheersen van gezondheidsrisicos zoals stof, lawaai, trillingen.'},
+{cat:'e',q:'Wat zijn biologische agentia?',a:'Micro-organismen (bacteriën, virussen, schimmels) die bij de mens een infectie, allergie of vergiftiging kunnen veroorzaken.'},
+{cat:'e',q:'Wat zijn collectieve beschermingsmaatregelen?',a:'Maatregelen die iedereen in de werkomgeving beschermen — niet slechts één persoon. Bijv. vangnetten, randbeveiliging, afzettingen.'},
+{cat:'e',q:'Wat betekent dB(A)?',a:'Decibel met A-weging. Gecorrigeerd voor de gevoeligheid van het menselijk oor, die niet voor alle frequenties gelijk is.'},
+{cat:'e',q:'Wat is elektrocutie?',a:'Een schadelijke elektrische stroomdoorgang door het lichaam met de DOOD tot gevolg. Elektrocutie betekent altijd dodelijke afloop.'},
+{cat:'e',q:'Wat is een gascilinder?',a:'Een metalen cilinder waarin een industriegas onder druk is opgeslagen. Kleurcodering geeft aan welk gas erin zit.'},
+{cat:'e',q:'Wat is de grenswaarde van een gevaarlijke stof?',a:'De maximale concentratie in de omgevingslucht waarboven geen enkele werknemer blootgesteld mag worden. Vergelijkbaar met de MAC-waarde.'},
+{cat:'e',q:'Wat is hartkamerfibrillatie?',a:'Zeer snel en onregelmatig samentrekken van de hartkamers. Het hart pompt dan geen bloed meer effectief rond.'},
+{cat:'e',q:'Wat is de hiërarchie van maatregelen?',a:'De rangorde/volgorde van maatregelen van meest effectief (eliminatie) naar minst effectief (PBM). Basis van de AHS.'},
+{cat:'e',q:'Wat is een inert gas?',a:'Een gas dat geen chemische reactie aangaat (stikstof, edelgassen). In besloten ruimten gevaarlijk omdat ze zuurstof verdringen.'},
+{cat:'e',q:'Wat is een inlenend bedrijf?',a:'Het bedrijf onder wiens gezag een uitzendkracht werkt. De inlener is verantwoordelijk voor de arbeidsomstandigheden ter plekke.'},
+{cat:'e',q:'Wat is kortsluiting?',a:'Verbinding van onder spanning staande delen met lage weerstand op een ongewenste plek. Kan leiden tot vlamboog, brand of explosie.'},
+{cat:'e',q:'Wat is lawaaidoofheid?',a:'Permanente gehoorschade door aantasting van zintuighaartjes in het slakkenhuis. Ontstaat door langdurig lawaai. NIET herstelbaar.'},
+{cat:'e',q:'Wat is een onveilige handeling?',a:'Een handeling uitgevoerd door een persoon die tot een ongeval kan leiden. Bijv. werken zonder PBM.'},
+{cat:'e',q:'Wat is een onveilige situatie?',a:'Een situatie door menselijk falen of falende systemen die tot een ongeval kan leiden. Bijv. een gat in de vloer zonder afzetting.'},
+{cat:'e',q:'Wat is overstroom?',a:'Een elektrische stroom die groter is dan de toelaatbare stroom voor een kabel. Kan leiden tot overkapping en brand. Aardlekschakelaar beschermt hier NIET tegen.'},
+{cat:'e',q:'Wat is een preventiemedewerker?',a:'Een medewerker die de maatregelen gericht op veiligheid en gezondheid binnen het bedrijf helpt uitvoeren.'},
+{cat:'e',q:'Wat is een slangbreukbeveiliging?',a:'Zorgt ervoor dat gastoevoer stopt bij wegvallen van tegendruk — bij slangbreuk of lekkage.'},
+{cat:'e',q:'Wat is stockeren?',a:'Opbergen of opslaan van goederen. Doorgangen vrijhouden en maximale stapelhoogte niet overschrijden.'},
+{cat:'e',q:'Wat is een toolboxmeeting?',a:'Een korte bijeenkomst (circa 15 minuten) over veiligheid, gezondheid of milieu. Georganiseerd door de operationeel leidinggevende.'},
+{cat:'e',q:'Wat is veilige spanning?',a:'Alle spanning beneden 50 volt wisselspanning en 120 volt gelijkspanning. Verplicht in nauwe, geleidende of vochtige ruimten.'},
+{cat:'e',q:'Wat is een werkplekinspectie?',a:'Onderzoek door de werkgever naar de veiligheid op de werkplek door het in kaart brengen van onveilige situaties. Periodiek uitgevoerd.'},
+{cat:'e',q:'Wat is de Wet Verbetering Poortwachter?',a:'Nederlandse wet om langdurig ziekteverzuim terug te dringen. Verplicht werkgever en werknemer tot actieve re-integratie.'},
+{cat:'e',q:'Wat is het beleid van een organisatie?',a:'Het aangeven van de richting en de middelen waarmee een organisatie de gestelde doelen binnen een vooraf vastgestelde tijd wil verwezenlijken.'}
+];
+
+const QS=[
+{cat:'a',q:"Wie is primair verantwoordelijk voor een veilige werkplek?",opts:["De werknemer","De werkgever","De overheid","De Arbo-dienst"],ans:1,exp:"De werkgever is primair verantwoordelijk op basis van de Arbowet."},
+{cat:'a',q:"Wanneer stelt de NLA een onderzoek in?",opts:["Bij elk letselongeval","Bij dodelijke afloop, ziekenhuisopname of blijvend letsel","Alleen op verzoek van de OR","Alleen bij bouwongevallen"],ans:1,exp:"De NLA onderzoekt: dodelijke afloop, ziekenhuisopname of blijvend letsel."},
+{cat:'a',q:"Welk recht heeft een werknemer bij dreigend en ernstig gevaar?",opts:["Hogere vergoeding","Werkonderbreking","Aansprakelijkheid werkgever","Collega's naar huis sturen"],ans:1,exp:"De werknemer heeft het recht het werk te onderbreken bij dreigend en ernstig gevaar."},
+{cat:'a',q:"Wat is de juiste volgorde van de arbeidshygiënische strategie?",opts:["PBM als eerste","Eliminatie → substitutie → collectief → individueel → PBM","PBM → organisatorisch → technisch","Alles tegelijk"],ans:1,exp:"Bronaanpak (eliminatie/substitutie) eerst, dan collectief, individueel, PBM als laatste."},
+{cat:'a',q:"Wanneer voer je een LMRA uit?",opts:["Eens per maand","Vlak vóór aanvang taak, na pauze, bij veranderende omstandigheden","Alleen bij gevaarlijk werk","Eens per week"],ans:1,exp:"LMRA voor elke taak, na pauze, bij veranderende omstandigheden — ook bij routinewerk."},
+{cat:'a',q:"Op welke trede staat een organisatie die alleen handelt na een incident?",opts:["Trede 1 — Pathologisch","Trede 2 — Reactief","Trede 3 — Calculatief","Trede 4 — Proactief"],ans:1,exp:"Trede 2 (Reactief): pas actie na een incident."},
+{cat:'a',q:"Wat is een RI&E?",opts:["Risico-Incident-Evaluatie","Risico-Inventarisatie & Evaluatie — verplicht voor elk bedrijf","Register van incidenten","Richtlijn voor arbeidsmiddelen"],ans:1,exp:"RI&E = Risico-Inventarisatie & Evaluatie. Verplicht document voor elk bedrijf."},
+{cat:'a',q:"Wanneer is een V&G-plan verplicht?",opts:["Altijd bij bouwprojecten","Als meerdere werkgevers tegelijk op dezelfde locatie werken","Alleen bij gevaarlijk werk","Bij meer dan 50 werknemers"],ans:1,exp:"V&G-plan verplicht als meerdere werkgevers tegelijk op dezelfde locatie werken."},
+{cat:'a',q:"Wat is het doel van incidentenonderzoek?",opts:["Schuldigen aanwijzen","Oorzaken achterhalen om herhaling te voorkomen","Aangifte doen","Slachtoffer aansprakelijk stellen"],ans:1,exp:"Incidentenonderzoek zoekt altijd naar oorzaken, NOOIT naar schuldigen."},
+{cat:'a',q:"Wat zijn de 4 LMRA-vragen (eerste vraag)?",opts:["Wat zijn de risico's?","Wat moet ik doen?","Zijn de maatregelen getroffen?","Welke PBM moet ik dragen?"],ans:1,exp:"De eerste LMRA-vraag: Wat moet ik doen?"},
+{cat:'a',q:"Wanneer moet een TRA worden bijgesteld?",opts:["Nooit, een TRA is definitief","Als werkcondities veranderd zijn of werkplan niet uitvoerbaar blijkt","Alleen na incident","Eens per jaar"],ans:1,exp:"TRA bijstellen als werkplan niet uitvoerbaar is, installatie niet vrij van energie of werkcondities veranderd."},
+{cat:'a',q:"Wat beschrijft het ijsbergmodel?",opts:["Dat bijna-ongelukken zeldzamer zijn","Voor elk ernstig ongeluk zijn er 29 lichte ongelukken en 300 bijna-ongelukken","Dat gevaren altijd zichtbaar zijn","Relatie kosten en veiligheid"],ans:1,exp:"IJsbergmodel: 1 ernstig ongeluk staat boven water; eronder 29 lichte + 300 bijna-ongelukken."},
+{cat:'a',q:"Welke stap komt EERST in de AHS?",opts:["PBM inzetten","Collectieve maatregelen treffen","Bronaanpak: elimineer of substitueer het gevaar","Individuele maatregelen"],ans:2,exp:"De AHS begint met bronaanpak: elimineer het gevaar of substitueer het."},
+{cat:'a',q:"Wie stelt een TRA op?",opts:["De werknemer zelf","De preventiemedewerker","De leidinggevende samen met betrokken medewerkers","De NLA"],ans:2,exp:"De TRA wordt opgesteld door de leidinggevende samen met betrokken medewerkers."},
+{cat:'a',q:"Hoe lang duurt een goede toolboxmeeting?",opts:["Minimaal een uur","Maximaal 15 minuten over 1 onderwerp","30 minuten, meerdere onderwerpen","2 uur"],ans:1,exp:"Een toolboxmeeting duurt maximaal 15 minuten en behandelt 1 hoofdonderwerp."},
+{cat:'a',q:"Welk document hoort bij de RI&E?",opts:["Jaarverslag","Plan van Aanpak","Functieomschrijving","BHV-certificaat"],ans:1,exp:"Bij de RI&E hoort een Plan van Aanpak dat beschrijft hoe gevonden risico's worden aangepakt."},
+{cat:'a',q:"Op welke trede staat een generatieve veiligheidscultuur?",opts:["Trede 2","Trede 3","Trede 4","Trede 5"],ans:3,exp:"Trede 5 (Generatief): veiligheid zit in het DNA van de organisatie."},
+{cat:'b',q:"Vanaf welke geluidsterkte is het DRAGEN van gehoorbescherming verplicht?",opts:["70 dB(A)","80 dB(A)","85 dB(A)","90 dB(A)"],ans:2,exp:"Vanaf 85 dB(A) is dragen verplicht. Boven 80 dB(A) moet de werkgever het beschikbaar stellen."},
+{cat:'b',q:"Twee geluidsbronnen van elk 80 dB(A) samen: hoeveel dB(A)?",opts:["80 dB(A)","83 dB(A)","86 dB(A)","160 dB(A)"],ans:1,exp:"Door logaritmisch effect is twee keer 80 dB(A) = 83 dB(A)."},
+{cat:'b',q:"Wat betekent LOTOTO?",opts:["Lock Out Tag Out Try Out — veiligstellen vóór onderhoud","Last On Turn Off Total Out","Lock On Tag Off","Lean On Tap Out"],ans:0,exp:"LOTOTO = Lock Out Tag Out Try Out: machines veiligstellen vóór onderhoud."},
+{cat:'b',q:"Welk filtermasker beschermt tegen GIFTIG stof?",opts:["P1","P2","P3","G3"],ans:2,exp:"P3 = giftig stof. P1 = hinderlijk. P2 = schadelijk."},
+{cat:'b',q:"Wanneer moet een veiligheidshelm worden vervangen?",opts:["Jaarlijks","Na 5 jaar gebruik","Na klap of val, ook zonder zichtbare schade","Alleen bij zichtbare barsten"],ans:2,exp:"Na klap, val of beschadiging altijd vervangen, ook zonder zichtbare schade."},
+{cat:'b',q:"Wanneer mag je GEEN handschoenen dragen?",opts:["Bij gevaarlijke stoffen","Bij gevaar voor gegrepen worden door draaiende machinedelen","In de kou","Bij het tillen"],ans:1,exp:"Bij draaiende machinedelen kan de handschoen worden meegetrokken."},
+{cat:'b',q:"Welke veiligheidsschoen heeft een doorprikbestendige tussenzool?",opts:["S1","S2","S3","S0"],ans:2,exp:"S3 = stalen neus + waterbestendig bovenleer + doorprikbestendige tussenzool."},
+{cat:'b',q:"Wat is de functie van een dodemansknop?",opts:["Noodstop bij brand","Gereedschap stopt direct als je het loslaat","Vergrendeling bij onderhoud","Snelheidsregulering"],ans:1,exp:"De dodemansknop zorgt dat gereedschap direct stopt als je het bedieningsmiddel loslaat."},
+{cat:'b',q:"Vanaf welke hoogte is valbeveiliging verplicht?",opts:["1 meter","2,5 meter","5 meter","10 meter"],ans:1,exp:"Valbeveiliging verplicht vanaf 2,5 meter. Collectieve beveiliging heeft altijd voorkeur."},
+{cat:'b',q:"Wat staat op een steigerkaart (scafftag)?",opts:["Naam steigerbouwer + KvK","Max. belasting, betreding toegestaan en keuringsdatum","Bouwjaar en materiaal","Materiaalspecificaties"],ans:1,exp:"Steigerkaart: max. belasting, of betreden mag worden en keuringsdatum."},
+{cat:'b',q:"Wat is het minimale O₂-percentage vóór betreding besloten ruimte?",opts:["16%","18%","19%","21%"],ans:2,exp:"O₂ moet minimaal 19% zijn vóór betreding van een besloten ruimte."},
+{cat:'b',q:"Wat mag de mangatwacht NOOIT doen?",opts:["Atmosfeer meten","Communiceren met persoon binnenin","Zelf de ruimte betreden","112 bellen"],ans:2,exp:"De mangatwacht mag de ruimte NOOIT betreden, ook niet om iemand te helpen."},
+{cat:'b',q:"Wat is de maximale stahoogte op een ladder?",opts:["3 meter","5 meter","8 meter","10 meter"],ans:1,exp:"Maximale stahoogte op een ladder is 5 meter. Max. statijd is 2 uur."},
+{cat:'b',q:"Hoeveel mag je maximaal alleen tillen?",opts:["10 kg","15 kg","23 kg","50 kg"],ans:2,exp:"Wettelijke richtlijn: maximaal 23 kg in je eentje."},
+{cat:'b',q:"Welke hellingshoek geldt voor ladders?",opts:["45 graden","60 graden","75 graden (verhouding 1:4)","90 graden"],ans:2,exp:"Ladderhoek = 75°, verhouding 1:4 (1 meter afstand per 4 meter hoogte)."},
+{cat:'b',q:"Wat is de line of fire?",opts:["De locatie van de brandslang","De gevarenzone rondom een draaiende machine","De vluchtroute bij brand","De zone waar PBM verplicht zijn"],ans:1,exp:"Line of fire = gevarenzone rondom draaiende machine. Altijd buiten blijven."},
+{cat:'b',q:"Hoe ver moet een ladder minimaal uitsteken boven de uitstapplaats?",opts:["0,5 meter","1 meter","2 meter","3 meter"],ans:1,exp:"Een ladder moet minimaal 1 meter uitsteken boven de uitstapplaats."},
+{cat:'b',q:"Na welke situatie moet een arbeidsmiddel altijd opnieuw worden gekeurd?",opts:["Na een week ongebruikt","Na een incident of val","Na een natte dag","Na elke productiewisseling"],ans:1,exp:"Na een incident of val moet een arbeidsmiddel altijd opnieuw worden gekeurd."},
+{cat:'c',q:"Wat is een MAC-waarde?",opts:["Maximum Arbeidscontract","Maximaal Aanvaarde Concentratie in de werklucht (8-uurs gemiddelde)","Minimale Arbeidscompensatie","Maximale Asbestconcentratie"],ans:1,exp:"MAC = Maximaal Aanvaarde Concentratie: maximale toelaatbare concentratie in werklucht."},
+{cat:'c',q:"Waarom mag je NOOIT vertrouwen op je reukzin bij gevaarlijke stoffen?",opts:["Reuk is onbetrouwbaar","Veel giftige stoffen zijn reukloos of verlammen de reukzin","Reuk werkt alleen bij vaste stoffen","Gevaarlijke stoffen zijn onzichtbaar"],ans:1,exp:"Veel giftige stoffen zijn reukloos (CO, H₂S bij hoge concentratie)."},
+{cat:'c',q:"Wat doe je bij asbestverdacht materiaal?",opts:["Snel verwijderen","Doorgaan tot zekerheid","Direct stoppen, afzetten en onafhankelijk lab laten bemonsteren","Nat maken en afvoeren"],ans:2,exp:"Bij asbestverdacht: direct stoppen, afzetten, onafhankelijk lab laten bemonsteren."},
+{cat:'c',q:"Bij welke stroomsterkte (mA) kan al hartkamerfibrillatie optreden?",opts:["5 mA","10 mA","30 mA","100 mA"],ans:2,exp:"Al bij 30 mA kan elektrische stroom leiden tot hartkamerfibrillatie."},
+{cat:'c',q:"Welke veilige wisselspanning is verplicht in vochtige ruimten?",opts:["230V","120V","50V","12V"],ans:2,exp:"In nauwe, geleidende of vochtige ruimten max. 50V wisselspanning vereist."},
+{cat:'c',q:"Waartegen beschermt een aardlekschakelaar NIET?",opts:["Elektrocutie bij lekstroom","Overstroom, kortsluiting en opwarming van kabels","Lekstroom boven 30 mA","Aanraking van stroom staande delen"],ans:1,exp:"Aardlekschakelaar beschermt niet tegen overstroom, kortsluiting of opwarming van kabels."},
+{cat:'c',q:"Welk blusmiddel gebruik je bij brand in vloeistoffen (klasse B)?",opts:["Waterblusser","CO₂-blusser of schuimblusser","Zandemmer","Speciale vetblusser"],ans:1,exp:"Voor klasse B: CO₂ of schuim. Water veroorzaakt een steekvlam."},
+{cat:'c',q:"Hoe lang brandwonden koelen?",opts:["2-5 min met koud water","10-20 min met lauw stromend leidingwater","Tot pijn weg is","Niet koelen"],ans:1,exp:"10-20 minuten met lauw stromend leidingwater. Koud water geeft aanvullende weefselschade."},
+{cat:'c',q:"Wat zijn ATEX-zones?",opts:["Zones met asbestverdachte materialen","Zones met risico op explosieve gas/stofmengsels","Zones met radiologische straling","Zones boven de MAC"],ans:1,exp:"ATEX-zones = explosiegevaarlijke omgevingen. Alleen Ex-gecertificeerd materieel toegestaan."},
+{cat:'c',q:"Welke route van blootstelling aan gevaarlijke stoffen is het meest voorkomend?",opts:["Via wondjes","Via inslikken","Via inademing","Via huidcontact"],ans:2,exp:"Inademing is de meest voorkomende en gevaarlijke blootstellingsroute."},
+{cat:'c',q:"Welke kleur heeft een zuurstofcilinder?",opts:["Zwart","Grijs","Wit/blauw","Groen"],ans:2,exp:"Zuurstof (O₂) = wit/blauw. Zwart = stikstof. Grijs = CO₂."},
+{cat:'c',q:"Welke ziekte veroorzaakt kwartsstof?",opts:["Asbestose","Silicose en longkanker","Legionella","Mesothelioom"],ans:1,exp:"Kwartsstof veroorzaakt silicose en longkanker."},
+{cat:'c',q:"Wat is een carcinogene stof?",opts:["Een stof die erfelijke veranderingen veroorzaakt","Een kankerverwekkende stof","Een stof die de ongeboren vrucht beschadigt","Een stof die snel ontvlamt"],ans:1,exp:"Carcinogeen = kankerverwekkend."},
+{cat:'c',q:"Wat is het gevaar van koolmonoxide (CO)?",opts:["CO heeft een sterke geur","CO is reukloos en kleurloos en blokkeert O₂-transport","CO is alleen gevaarlijk in hoge concentraties","CO is zwaarder dan lucht"],ans:1,exp:"CO is reukloos en kleurloos, bindt aan hemoglobine en blokkeert O₂-transport."},
+{cat:'c',q:"Welk blusmiddel gebruik je bij brand in elektrische apparatuur?",opts:["Waterblusser","Schuimblusser","CO₂-blusser of aangepast schuim","Zandemmer"],ans:2,exp:"Bij elektrische brand: CO₂ of aangepast schuim. Water geleidt elektriciteit."},
+{cat:'c',q:"Wat zijn de gevolgen van langdurige blootstelling aan asbest?",opts:["Alleen huidirritatie","Asbestose, asbestlongkanker en mesothelioom","Tijdelijke ademhalingsproblemen","Gehoorschade"],ans:1,exp:"Asbest veroorzaakt: asbestose, asbestlongkanker, mesothelioom."},
+{cat:'c',q:"Welke kwalificatie heeft iemand die eenvoudige elektrotechnische taken mag uitvoeren onder toezicht?",opts:["Leek","VOP (Voldoende Onderricht Persoon)","VP (Vakbekwaam Persoon)","Elektricien"],ans:1,exp:"VOP mag eenvoudige taken uitvoeren, maar altijd onder toezicht van een VP."},
+{cat:'c',q:"Waarom is een opgerolde verlengkabel gevaarlijk?",opts:["De isolatie slijt","Door inductie bouwt de kabel hitte op — brandgevaar","De stroom stroomt minder goed","Struikelgevaar"],ans:1,exp:"Opgerolde verlengkabel: inductie zorgt voor hitteopbouw — brandgevaar. Altijd uitrollen."},
+{cat:'c',q:"Wat is het gevaar van een te hoge zuurstofconcentratie (>21%)?",opts:["Verstikking","Verhoogd brandgevaar — materialen branden makkelijker","Explosiegevaar","Vergiftiging"],ans:1,exp:"Te hoge O₂ (>21%): verhoogd brandgevaar."},
+{cat:'c',q:"Welk GHS-pictogram staat voor corrosieve stoffen?",opts:["Schedel met botten","Vlammetje","Uitgevreten hand","Uitroepteken"],ans:2,exp:"Uitgevreten hand = corrosief/bijtend."},
+{cat:'d',q:"Welke arbeidsongevallen direct melden bij NLA?",opts:["Alle letselongevallen","Dodelijke afloop, ziekenhuisopname en blijvend letsel","Alleen dodelijke ongelukken","Alleen bij aangifte medewerker"],ans:1,exp:"Direct melden bij: dodelijke afloop, ziekenhuisopname en blijvend letsel."},
+{cat:'d',q:"Noem stap 4 van de evacuatiestappen.",opts:["Meld je aan","Ga naar verzamelplaats","Gebruik nooit de lift","Evacueer dwars op windrichting"],ans:2,exp:"Stap 4 = gebruik nooit de lift bij evacuatie."},
+{cat:'d',q:"Wie mag verklaren dat een noodsituatie is beëindigd?",opts:["BHV'er die als eerste aanwezig was","Brandweer","Hoofd van de noodorganisatie","Elke leidinggevende"],ans:2,exp:"Alleen het hoofd van de noodorganisatie mag de noodsituatie als beëindigd verklaren."},
+{cat:'d',q:"Wat zijn de drie BHV-taken?",opts:["Inspecties, toolbox, PBM uitdelen","Eerste hulp, evacueren en blussen van beginnende brand","Werkvergunningen, asbest, gasmetingen","Incidentenonderzoek, RI&E, NLA informeren"],ans:1,exp:"Drie wettelijke BHV-taken: eerste hulp, evacueren en blussen van beginnende brand."},
+{cat:'d',q:"Hoe vaak is een evacuatieoefening wettelijk verplicht?",opts:["Eens per kwartaal","Minimaal één keer per jaar","Eens per twee jaar","Alleen bij nieuwe medewerkers"],ans:1,exp:"Minimaal één evacuatieoefening per jaar. Wettelijk verplicht."},
+{cat:'d',q:"Wat is het verschil tussen incident en bijna-ongeluk?",opts:["Geen verschil","Bijna-ongeluk: geen schade maar had er wel kunnen zijn","Incident wordt altijd bij NLA gemeld","Bijna-ongeluk is ernstiger"],ans:1,exp:"Bijna-ongeluk: geen schade, maar had er onder andere omstandigheden wel toe kunnen leiden."},
+{cat:'d',q:"Wat is de eerste stap bij een arbeidsongeval?",opts:["Bel de NLA","Meld het bij de direct leidinggevende","Maak foto's","Schrijf een verklaring"],ans:1,exp:"Eerste stap: meld het bij de direct leidinggevende."},
+{cat:'d',q:"Wat is hartkamerfibrillatie?",opts:["Bruine plek op het hart","Zeer snel en onregelmatig samentrekken van hartkamers waardoor hart geen bloed rondpompt","Beschadiging hartspier","Hoge bloeddruk"],ans:1,exp:"Hartkamerfibrillatie = onregelmatig trillen van hartkamers. Hart pompt geen bloed meer effectief."},
+{cat:'d',q:"Wat is elektrocutie?",opts:["Spierkrampen door stroom","Schadelijke stroomdoorgang door lichaam MET DE DOOD TOT GEVOLG","Brandwonden door vlamboog","Gehoorschade"],ans:1,exp:"Elektrocutie = schadelijke stroomdoorgang door lichaam met de dood tot gevolg."},
+{cat:'d',q:"Wat is lawaaidoofheid?",opts:["Tijdelijke schade die overgaat","Permanente gehoorschade door aantasting zintuighaartjes in het slakkenhuis","Aandoening door een klap","Gehoorverlies door ouderdom"],ans:1,exp:"Lawaaidoofheid = permanente, NIET herstelbare gehoorschade door langdurig lawaai."},
+{cat:'d',q:"Welke informatie moet iedereen bij binnenkomst kennen?",opts:["Naam van de preventiemedewerker","Hoe noodsituaties worden gemeld, vluchtwegen, alarmen en verzamelplaats","Telefoonnummer bedrijfsarts","Naam van de CEO"],ans:1,exp:"Bij binnenkomst: hoe noodsituaties melden, EHBO-locatie, vluchtwegen, alarmen, verzamelplaats."},
+{cat:'d',q:"Wat moet worden vastgelegd bij werk met carcinogene stoffen?",opts:["Alleen de naam van de stof","Welke stoffen, door wie, hoe lang, welke maatregelen en gemeten blootstelling","Naam en adres werknemer","Alleen na incident"],ans:1,exp:"Bij carcinogene stoffen: welke stoffen, door wie, hoe lang, maatregelen, gemeten blootstelling."},
+{cat:'d',q:"Welke stap bij evacuatie is VERBODEN?",opts:["Ramen sluiten","De lift gebruiken","Naar de verzamelplaats gaan","Dwars op de windrichting vluchten"],ans:1,exp:"Nooit de lift gebruiken bij evacuatie."},
+{cat:'d',q:"Wat is het doel van een bedrijfsnoodplan?",opts:["Aansprakelijkheid beperken","Gevolgen van een calamiteit beperken of minimaliseren","Verzekeringspremies verlagen","Voldoen aan NLA-inspecties"],ans:1,exp:"Bedrijfsnoodplan: beschrijft alle maatregelen bij een calamiteit. Doel: gevolgen beperken."},
+{cat:'a',q:"Wat staat in een VIB (Veiligheidsinformatieblad)?",opts:["Alleen de prijs","16 verplichte rubrieken: gevaren, EHBO, PBM, opslag, transport etc.","Naam leverancier","Alleen de kleurcode"],ans:1,exp:"VIB heeft 16 verplichte rubrieken inclusief gevaren, EHBO, PBM en transport."},
+{cat:'b',q:"Welke verhouding geldt voor de hellingshoek van een ladder?",opts:["1:3","1:4 (1m afstand per 4m hoogte)","1:5","1:6"],ans:1,exp:"Ladderverhouding = 1:4: voor elke 4 meter hoogte 1 meter afstand van de wand."},
+{cat:'a',q:"Wat is de definitie van veilige spanning?",opts:["Spanning beneden 100V","Spanning beneden 50V wisselspanning en 120V gelijkspanning","Spanning beneden 230V","Alle spanning mits PBM"],ans:1,exp:"Veilige spanning = beneden 50V wisselspanning of 120V gelijkspanning."},
+{cat:'b',q:"Wie mag een steiger opbouwen, wijzigen of afbreken?",opts:["Elke medewerker mits PBM","Alleen een bevoegde steigerbouwer","De leidinggevende na instructie","Twee medewerkers samen"],ans:1,exp:"Steiger opbouwen/wijzigen/afbreken: uitsluitend bevoegde steigerbouwer."},
+{cat:'b',q:"Wat is het gevaar van H₂S in besloten ruimten?",opts:["H₂S is goed te ruiken","H₂S is zwaarder dan lucht en bij hoge concentratie reukloos en dodelijk","H₂S is alleen gevaarlijk bij hoge temperaturen","H₂S ruikt zoet"],ans:1,exp:"H₂S is zwaarder dan lucht. Bij hoge concentratie verlamt het de reukzin."},
+{cat:'d',q:"Wat is de directe oorzaak van een incident?",opts:["De organisatiecultuur","De handeling of conditie die het incident onmiddellijk veroorzaakte","De schuld van de werknemer","Slechte weersomstandigheden"],ans:1,exp:"Directe oorzaak = handeling/situatie die het incident direct veroorzaakte."},
+{cat:'b',q:"Wanneer is een vorkheftruck jaarlijks gekeurd en wie mag hem besturen?",opts:["Geen keuring nodig","Jaarlijkse keuring verplicht, rijvaardigheidsexamen verplicht","Vijfjaarlijkse keuring, iedereen mag besturen","Alleen bij defecten"],ans:1,exp:"Vorkheftruck: jaarlijkse keuring verplicht, rijvaardigheidsexamen verplicht voor bestuurders."},
+{cat:'b',q:"Wat is het doel van veiligheidsaarding?",opts:["Systeem afsluiten bij lekstroom","Metalen delen verbinden met aarde zodat stroom bij defect wegvloeit naar de aarde","Beschermen tegen overbelasting","Kabels verlengen"],ans:1,exp:"Veiligheidsaarding: bij defect vloeit de stroom weg naar de aarde ipv door een persoon."},
+{cat:'c',q:"Welk GHS-pictogram staat voor giftige stoffen?",opts:["Uitroepteken","Vlammetje","Schedel met gekruiste botten","Uitgevreten hand"],ans:2,exp:"Schedel met gekruiste botten = acuut giftig."},
+{cat:'b',q:"Wat is de maximale statijd op een ladder?",opts:["30 minuten","1 uur","2 uur","4 uur"],ans:2,exp:"Maximale statijd op een ladder is 2 uur."},
+{cat:'c',q:"Welke kleur heeft een stikstofcilinder?",opts:["Wit/blauw","Zwart","Grijs","Rood"],ans:1,exp:"Stikstof (N₂) = zwart. Zuurstof = wit/blauw. CO₂ = grijs."},
+{cat:'c',q:"Welke brandklasse heeft keukenvet?",opts:["Klasse B","Klasse C","Klasse D","Klasse F"],ans:3,exp:"Klasse F = keukenvet. Blus met speciale vetblusser. Nooit water."},
+{cat:'b',q:"Wie is de formele werkgever bij uitzendarbeid?",opts:["Het inlenende bedrijf","De uitzendorganisatie","De NLA","De preventiemedewerker"],ans:1,exp:"De uitzendorganisatie is de formele werkgever. Het inlenende bedrijf is de materiële werkgever."},
+{cat:'b',q:"Wat doet de nullastschakelaar?",opts:["Stopt machine bij te hoge belasting","Voorkomt automatisch herstarten na stroomuitval","Stopt machine als je dodemansknop indrukt","Schakelt uit bij te hoge temperatuur"],ans:1,exp:"Nullastschakelaar: voorkomt dat een machine automatisch herstart na stroomuitval."},
+{cat:'b',q:"In welke ruimten is veilige spanning van 12V verplicht?",opts:["In alle besloten ruimten","In ziekenhuizen en zwembaden","In kelders en magazijnen","In alle ruimten onder het maaiveld"],ans:1,exp:"In ziekenhuizen en zwembaden geldt een nog lagere veilige spanning van 12V."}
+];
+
+// =====================================================================
+// APP STATE & STORAGE
+// =====================================================================
+const LS={
+  get(k){try{return JSON.parse(localStorage.getItem('vca_'+k))||null}catch{return null}},
+  set(k,v){try{localStorage.setItem('vca_'+k,JSON.stringify(v))}catch{}}
+};
+
+let state={
+  doneMods: LS.get('doneMods')||{},
+  modScores: LS.get('modScores')||{},
+  fcRatings: LS.get('fcRatings')||{},
+  quizCount: LS.get('quizCount')||0,
+  lastExam: LS.get('lastExam')||null
+};
+
+function save(){
+  LS.set('doneMods',state.doneMods);
+  LS.set('modScores',state.modScores);
+  LS.set('fcRatings',state.fcRatings);
+  LS.set('quizCount',state.quizCount);
+  LS.set('lastExam',state.lastExam);
+}
+
+// =====================================================================
+// NAVIGATION
+// =====================================================================
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  const tabs=document.querySelectorAll('.nav-tab');
+  const map={home:0,cursus:1,flashcards:2,oefentoets:3,examen:4};
+  if(map[id]!==undefined) tabs[map[id]].classList.add('on');
+  if(id==='home') renderHome();
+  if(id==='cursus') renderCursusOverview();
+  if(id==='flashcards') fcInit();
+}
+
+// =====================================================================
+// HOME
+// =====================================================================
+const CHAPTERS={
+  a:{label:'A',name:'Regelgeving & preventie',cls:'cha'},
+  b:{label:'B',name:'Werkplek & PBM',cls:'chb'},
+  c:{label:'C',name:'Gevaarlijke stoffen & elektriciteit',cls:'chc'},
+  d:{label:'D',name:'Incidenten & noodsituaties',cls:'chd'}
+};
+
+function renderHome(){
+  const total=MODS.length;
+  const done=Object.keys(state.doneMods).length;
+  const fcKnown=Object.values(state.fcRatings).filter(r=>r==='know').length;
+  document.getElementById('h-modules').textContent=done+'/'+total;
+  document.getElementById('h-cards').textContent=fcKnown;
+  document.getElementById('h-quiz').textContent=state.quizCount;
+  document.getElementById('h-exam').textContent=state.lastExam?state.lastExam+'%':'—';
+  const pct=Math.round(done/total*100);
+  document.getElementById('h-pct').textContent=pct+'%';
+  document.getElementById('h-bar').style.width=pct+'%';
+  document.getElementById('global-prog').style.width=pct+'%';
+  // module list grouped by chapter
+  let html='';
+  ['a','b','c','d'].forEach(ch=>{
+    const mods=MODS.filter(m=>m.ch===ch);
+    const ch_done=mods.filter(m=>state.doneMods[m.id]).length;
+    const c=CHAPTERS[ch];
+    html+=`<div style="margin-bottom:1rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem">
+        <div class="ch-badge ${c.cls}">${c.label}</div>
+        <div><div style="font-size:14px;font-weight:600">${c.name}</div>
+        <div style="font-size:12px;color:var(--gray5)">${ch_done}/${mods.length} modules klaar</div></div>
+      </div>
+      <div class="mod-grid">`;
+    mods.forEach(m=>{
+      const done=state.doneMods[m.id];
+      const sc=state.modScores[m.id];
+      let badge=`<span class="mod-score sc-todo">Nog te doen</span>`;
+      if(sc!==undefined) badge=`<span class="mod-score ${sc>=70?'sc-ok':'sc-fail'}">${sc}%</span>`;
+      html+=`<div class="mod-card m${m.ch} ${done?'done':''}" onclick="showPage('cursus');openLesson('${m.id}')">
+        <div class="chk-icon">✓</div>
+        <div class="mod-num">${m.id.toUpperCase()}</div>
+        <div class="mod-title">${m.title}</div>
+        <div class="mod-desc">${m.desc}</div>
+        <div class="mod-footer">${badge}<span class="mod-qcount">${m.questions.length}v</span></div>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('home-module-list').innerHTML=html;
+}
+
+// =====================================================================
+// CURSUS
+// =====================================================================
+function renderCursusOverview(){
+  document.getElementById('cursus-overview').classList.remove('hidden');
+  document.getElementById('cursus-lesson').classList.add('hidden');
+  let html='';
+  ['a','b','c','d'].forEach(ch=>{
+    const mods=MODS.filter(m=>m.ch===ch);
+    const c=CHAPTERS[ch];
+    const done=mods.filter(m=>state.doneMods[m.id]).length;
+    html+=`<div class="ch-block">
+      <div class="ch-label">
+        <div class="ch-badge ${c.cls}">${c.label}</div>
+        <div class="ch-info"><h2>Deel ${c.label} — ${c.name}</h2><p>${done}/${mods.length} modules klaar</p></div>
+      </div>
+      <div class="mod-grid">`;
+    mods.forEach(m=>{
+      const done=state.doneMods[m.id];
+      const sc=state.modScores[m.id];
+      let badge=`<span class="mod-score sc-todo">Nog te doen</span>`;
+      if(sc!==undefined) badge=`<span class="mod-score ${sc>=70?'sc-ok':'sc-fail'}">${sc}%</span>`;
+      html+=`<div class="mod-card m${m.ch} ${done?'done':''}" onclick="openLesson('${m.id}')">
+        <div class="chk-icon">✓</div>
+        <div class="mod-num">${m.id.toUpperCase()}</div>
+        <div class="mod-title">${m.title}</div>
+        <div class="mod-desc">${m.desc}</div>
+        <div class="mod-footer">${badge}<span class="mod-qcount">${m.questions.length} vragen</span></div>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('cursus-overview').innerHTML=html;
+}
+
+let currentModId=null;
+let lessonAnswers={};
+
+function openLesson(id){
+  currentModId=id;
+  lessonAnswers={};
+  const mod=MODS.find(m=>m.id===id);
+  document.getElementById('cursus-overview').classList.add('hidden');
+  document.getElementById('cursus-lesson').classList.remove('hidden');
+  document.getElementById('lesson-breadcrumb').textContent=mod.title;
+  document.getElementById('lesson-content').innerHTML=`<div class="lesson-body">${mod.lesson}</div>`;
+  // render questions
+  let qhtml='<div class="sec">Oefenvragen bij deze module</div>';
+  mod.questions.forEach((q,qi)=>{
+    qhtml+=`<div class="qcard" id="lq-${qi}">
+      <div class="qlbl">Vraag ${qi+1}</div>
+      <div class="qq">${q.q}</div>`;
+    q.opts.forEach((opt,oi)=>{
+      qhtml+=`<div class="qo" id="lo-${qi}-${oi}" onclick="lessonAnswer(${qi},${oi})">
+        <div class="ql">${'ABCD'[oi]}</div><div>${opt}</div>
+      </div>`;
+    });
+    qhtml+=`<div class="qfb" id="lfb-${qi}"></div></div>`;
+  });
+  document.getElementById('lesson-questions').innerHTML=qhtml;
+  const btn=document.getElementById('lesson-done-btn');
+  btn.textContent=state.doneMods[id]?'✓ Afgerond (opnieuw markeren)':'✓ Markeer als afgerond';
+  window.scrollTo(0,0);
+}
+
+function lessonAnswer(qi,oi){
+  if(lessonAnswers[qi]!==undefined) return;
+  const mod=MODS.find(m=>m.id===currentModId);
+  const q=mod.questions[qi];
+  lessonAnswers[qi]=oi;
+  const opts=document.querySelectorAll(`[id^="lo-${qi}-"]`);
+  opts.forEach((el,i)=>{
+    el.classList.add('dis');
+    if(i===q.ans) el.classList.add('correct');
+    else if(i===oi && oi!==q.ans) el.classList.add('wrong');
+  });
+  const fb=document.getElementById(`lfb-${qi}`);
+  const ok=oi===q.ans;
+  fb.className=`qfb on ${ok?'ok':'no'}`;
+  fb.textContent=(ok?'✓ Correct! ':'✗ Fout. ')+q.exp;
+  // track quiz count
+  state.quizCount++;save();
+  // check if all answered
+  if(Object.keys(lessonAnswers).length===mod.questions.length){
+    const correct=mod.questions.filter((_,i)=>lessonAnswers[i]===mod.questions[i].ans).length;
+    const pct=Math.round(correct/mod.questions.length*100);
+    state.modScores[currentModId]=pct;
+    save();
+    renderProgressStrip();
+  }
+}
+
+function markModuleDone(){
+  if(!currentModId) return;
+  state.doneMods[currentModId]=true;
+  save();
+  const btn=document.getElementById('lesson-done-btn');
+  btn.textContent='✓ Afgerond!';
+  renderProgressStrip();
+}
+
+function backToCursus(){
+  renderCursusOverview();
+}
+
+function renderProgressStrip(){
+  const done=Object.keys(state.doneMods).length;
+  const pct=Math.round(done/MODS.length*100);
+  document.getElementById('global-prog').style.width=pct+'%';
+}
+
+// =====================================================================
+// FLASHCARDS
+// =====================================================================
+let fcDeck=[],fcIdx=0,fcRatings={},fcFlipped=false;
+
+function catLabel(c){return{a:'Deel A',b:'Deel B',c:'Deel C',d:'Deel D',e:'Begrippenlijst'}[c]||'';}
+function catCls(c){return'ta tb tc td te'.split(' ')[['a','b','c','d','e'].indexOf(c)]||'';}
+
+function fcInit(){
+  fcRatings=Object.assign({},state.fcRatings);
+  fcFilter();
+}
+
+function fcFilter(){
+  const f=document.getElementById('fc-cat').value;
+  fcDeck=CARDS.filter(c=>f==='all'||c.cat===f).map((c,i)=>({...c,_i:i+(f==='all'?0:0)}));
+  // give stable ids
+  fcDeck.forEach((c,i)=>c._i=i);
+  fcRatings={};fcIdx=0;fcFlipped=false;
+  document.getElementById('fc-summary').classList.add('hidden');
+  fcRenderDots();fcShowCard();
+}
+
+function fcShuffle(){fcDeck=[...fcDeck].sort(()=>Math.random()-.5);fcIdx=0;fcFlipped=false;fcShowCard();}
+function fcReset(){fcFilter();}
+
+function fcShowCard(){
+  document.getElementById('fc-wrap').classList.remove('flip');
+  document.getElementById('fc-know-row').classList.add('hidden');
+  document.getElementById('fc-summary').classList.add('hidden');
+  fcFlipped=false;
+  if(!fcDeck.length) return;
+  const c=fcDeck[fcIdx];
+  const cl=catCls(c.cat),lb=catLabel(c.cat);
+  document.getElementById('fc-cat-front').className='tag '+cl;
+  document.getElementById('fc-cat-front').textContent=lb;
+  document.getElementById('fc-cat-back').className='tag '+cl;
+  document.getElementById('fc-cat-back').textContent=lb;
+  document.getElementById('fc-q').textContent=c.q;
+  document.getElementById('fc-a').innerHTML=c.a;
+  document.getElementById('fc-nav-lbl').textContent=(fcIdx+1)+' van '+fcDeck.length;
+  const rated=Object.keys(fcRatings).length;
+  document.getElementById('fc-pb').style.width=Math.round(rated/fcDeck.length*100)+'%';
+  document.getElementById('fc-prog-lbl').textContent=rated+' / '+fcDeck.length+' beoordeeld';
+  fcRenderDots();
+}
+
+function fcFlip(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('fc-wrap').classList.toggle('flip',fcFlipped);
+  if(fcFlipped) document.getElementById('fc-know-row').classList.remove('hidden');
+}
+
+function fcRate(r){
+  fcRatings[fcIdx]=r;
+  // update global ratings for stats
+  state.fcRatings[fcIdx]=r;save();
+  const dot=document.getElementById('fcdot-'+fcIdx);
+  if(dot) dot.className='dot '+r;
+  setTimeout(()=>{
+    if(fcIdx<fcDeck.length-1){fcIdx++;fcShowCard();}
+    else fcShowSummary();
+  },280);
+}
+
+function fcNext(){
+  if(fcIdx<fcDeck.length-1){fcIdx++;fcFlipped=false;document.getElementById('fc-wrap').classList.remove('flip');document.getElementById('fc-know-row').classList.add('hidden');fcShowCard();}
+  else fcShowSummary();
+}
+function fcPrev(){
+  if(fcIdx>0){fcIdx--;fcFlipped=false;document.getElementById('fc-wrap').classList.remove('flip');document.getElementById('fc-know-row').classList.add('hidden');fcShowCard();}
+}
+
+function fcRenderDots(){
+  document.getElementById('fc-dots').innerHTML=fcDeck.map((c,i)=>`<div class="dot ${fcRatings[i]||''}" id="fcdot-${i}"></div>`).join('');
+}
+
+function fcShowSummary(){
+  document.getElementById('fc-summary').classList.remove('hidden');
+  const vals=Object.values(fcRatings);
+  document.getElementById('fc-r-know').textContent=vals.filter(v=>v==='know').length;
+  document.getElementById('fc-r-unsure').textContent=vals.filter(v=>v==='unsure').length;
+  document.getElementById('fc-r-nope').textContent=vals.filter(v=>v==='nope').length;
+  const rated=Object.keys(fcRatings).length;
+  document.getElementById('fc-pb').style.width=Math.round(rated/fcDeck.length*100)+'%';
+  document.getElementById('fc-prog-lbl').textContent=rated+' / '+fcDeck.length+' beoordeeld';
+}
+
+function fcStudyWeak(){
+  fcDeck=fcDeck.filter((_,i)=>fcRatings[i]==='unsure'||fcRatings[i]==='nope'||!fcRatings[i]);
+  fcDeck.forEach((c,i)=>c._i=i);
+  fcRatings={};fcIdx=0;fcFlipped=false;
+  document.getElementById('fc-summary').classList.add('hidden');
+  fcRenderDots();fcShowCard();
+}
+
+// =====================================================================
+// OEFENTOETS
+// =====================================================================
+let oePool=[],oeCat='all',oeQIdx=0,oeCorrect=0,oeTotal=0;
+const OE_COUNT=20;
+
+function oeSetCat(cat,btn){
+  oeCat=cat;
+  document.querySelectorAll('#oe-setup .btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function oeStart(){
+  const pool=oeCat==='all'?QS:QS.filter(q=>q.cat===oeCat);
+  oePool=pool.sort(()=>Math.random()-.5).slice(0,Math.min(OE_COUNT,pool.length));
+  oeQIdx=0;oeCorrect=0;oeTotal=0;
+  document.getElementById('oe-setup').classList.add('hidden');
+  document.getElementById('oe-result').classList.add('hidden');
+  document.getElementById('oe-quiz').classList.remove('hidden');
+  oeRenderQ();
+}
+
+function oeRenderQ(){
+  if(oeQIdx>=oePool.length){oeFinish();return;}
+  const q=oePool[oeQIdx];
+  document.getElementById('oe-counter').textContent=`Vraag ${oeQIdx+1} van ${oePool.length}`;
+  document.getElementById('oe-score-tag').textContent=`Score: ${oeCorrect}/${oeTotal}`;
+  document.getElementById('oe-score-tag').className=`tag ${oeCorrect/Math.max(oeTotal,1)>=0.7?'tok':'tfail'}`;
+  document.getElementById('oe-next-btn').style.display='none';
+  let html=`<div class="qcard">
+    <div class="qlbl">Vraag ${oeQIdx+1}</div>
+    <div class="qq">${q.q}</div>`;
+  q.opts.forEach((opt,i)=>{
+    html+=`<div class="qo" id="oeo-${i}" onclick="oeAnswer(${i})">
+      <div class="ql">${'ABCD'[i]}</div><div>${opt}</div>
+    </div>`;
+  });
+  html+=`<div class="qfb" id="oefb"></div></div>`;
+  document.getElementById('oe-qcard').innerHTML=html;
+}
+
+function oeAnswer(chosen){
+  const q=oePool[oeQIdx];
+  oeTotal++;
+  if(chosen===q.ans) oeCorrect++;
+  state.quizCount++;save();
+  document.querySelectorAll('[id^="oeo-"]').forEach((el,i)=>{
+    el.classList.add('dis');
+    if(i===q.ans) el.classList.add('correct');
+    else if(i===chosen && chosen!==q.ans) el.classList.add('wrong');
+  });
+  const fb=document.getElementById('oefb');
+  fb.className=`qfb on ${chosen===q.ans?'ok':'no'}`;
+  fb.textContent=(chosen===q.ans?'✓ Correct! ':'✗ Fout. ')+q.exp;
+  document.getElementById('oe-next-btn').style.display='inline-flex';
+}
+
+function oeNext(){
+  oeQIdx++;
+  if(oeQIdx>=oePool.length) oeFinish();
+  else oeRenderQ();
+}
+
+function oeFinish(){
+  document.getElementById('oe-quiz').classList.add('hidden');
+  document.getElementById('oe-result').classList.remove('hidden');
+  const pct=Math.round(oeCorrect/oeTotal*100);
+  document.getElementById('oe-pct').textContent=pct+'%';
+  document.getElementById('oe-pct').style.color=pct>=70?'var(--g6)':'var(--r6)';
+  document.getElementById('oe-sub').textContent=pct>=70?'Goed gedaan! Je zit boven de slagingsgrens.':'Nog even dooroefenen — slagingsgrens is 70%.';
+  document.getElementById('oe-r-goed').textContent=oeCorrect;
+  document.getElementById('oe-r-fout').textContent=oeTotal-oeCorrect;
+  document.getElementById('oe-r-tot').textContent=oeTotal;
+}
+
+function oeStop(){
+  document.getElementById('oe-quiz').classList.add('hidden');
+  document.getElementById('oe-result').classList.add('hidden');
+  document.getElementById('oe-setup').classList.remove('hidden');
+}
+
+// =====================================================================
+// EXAMEN
+// =====================================================================
+const EXAM_COUNT=40, EXAM_MINS=60;
+let examQs=[],examAnswers={},examIdx=0,examTimerInterval=null,examSecsLeft=0;
+
+function examStart(){
+  examQs=QS.sort(()=>Math.random()-.5).slice(0,EXAM_COUNT);
+  examAnswers={};examIdx=0;
+  examSecsLeft=EXAM_MINS*60;
+  document.getElementById('exam-start').classList.add('hidden');
+  document.getElementById('exam-result').classList.add('hidden');
+  document.getElementById('exam-main').classList.remove('hidden');
+  document.getElementById('exam-timer-nav').classList.remove('hidden');
+  examRenderQ();
+  clearInterval(examTimerInterval);
+  examTimerInterval=setInterval(examTick,1000);
+}
+
+function examTick(){
+  examSecsLeft--;
+  if(examSecsLeft<=0){clearInterval(examTimerInterval);examSubmit();return;}
+  const m=String(Math.floor(examSecsLeft/60)).padStart(2,'0');
+  const s=String(examSecsLeft%60).padStart(2,'0');
+  const t=m+':'+s;
+  document.getElementById('exam-timer').textContent=t;
+  document.getElementById('exam-timer-nav').textContent=t;
+  const urgent=examSecsLeft<300;
+  document.getElementById('exam-timer').className='timer-box'+(urgent?' urgent':'');
+}
+
+function examRenderQ(){
+  const q=examQs[examIdx];
+  document.getElementById('exam-counter').textContent=`Vraag ${examIdx+1} van ${examQs.length}`;
+  document.getElementById('exam-pb').style.width=((examIdx+1)/examQs.length*100)+'%';
+  document.getElementById('exam-prev-btn').disabled=examIdx===0;
+  document.getElementById('exam-next-btn').style.display=examIdx<examQs.length-1?'inline-flex':'none';
+  document.getElementById('exam-submit-btn').style.display=examIdx===examQs.length-1?'inline-flex':'none';
+  const sel=examAnswers[examIdx];
+  let html=`<div class="qcard">
+    <div class="exam-q-count">Vraag ${examIdx+1} van ${examQs.length}</div>
+    <div class="qq">${q.q}</div>`;
+  q.opts.forEach((opt,i)=>{
+    const isSel=sel===i;
+    html+=`<div class="qo ${isSel?'sel-exam':''}" onclick="examSelect(${i})">
+      <div class="ql">${'ABCD'[i]}</div><div>${opt}</div>
+    </div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('exam-qcard').innerHTML=html;
+}
+
+function examSelect(i){
+  examAnswers[examIdx]=i;
+  examRenderQ();
+}
+function examPrev(){if(examIdx>0){examIdx--;examRenderQ();}}
+function examNext(){if(examIdx<examQs.length-1){examIdx++;examRenderQ();}}
+
+function examSubmit(){
+  clearInterval(examTimerInterval);
+  document.getElementById('exam-timer-nav').classList.add('hidden');
+  document.getElementById('exam-main').classList.add('hidden');
+  document.getElementById('exam-result').classList.remove('hidden');
+  let correct=0;
+  examQs.forEach((q,i)=>{if(examAnswers[i]===q.ans) correct++;});
+  const pct=Math.round(correct/examQs.length*100);
+  state.lastExam=pct;save();
+  document.getElementById('exam-pct').textContent=pct+'%';
+  document.getElementById('exam-pct').style.color=pct>=70?'var(--g6)':'var(--r6)';
+  document.getElementById('exam-sub').textContent=pct>=70?`🎉 Geslaagd! ${correct} van ${examQs.length} goed.`:`Niet geslaagd. ${correct} van ${examQs.length} goed. Slagingsgrens is 70% (28 van 40).`;
+  document.getElementById('exam-r-goed').textContent=correct;
+  document.getElementById('exam-r-fout').textContent=examQs.length-correct;
+  document.getElementById('exam-r-tot').textContent=examQs.length;
+  // review
+  let rhtml='';
+  examQs.forEach((q,i)=>{
+    const chosen=examAnswers[i];
+    const ok=chosen===q.ans;
+    rhtml+=`<div class="qcard" style="border-left:3px solid ${ok?'var(--g6)':'var(--r6)'}">
+      <div class="qlbl" style="background:${ok?'var(--g6)':'var(--r6)'}">${ok?'✓ Goed':'✗ Fout'}</div>
+      <div class="qq">${q.q}</div>`;
+    q.opts.forEach((opt,oi)=>{
+      let cls='qo dis';
+      if(oi===q.ans) cls+=' correct';
+      else if(oi===chosen && !ok) cls+=' wrong';
+      rhtml+=`<div class="${cls}"><div class="ql">${'ABCD'[oi]}</div><div>${opt}</div></div>`;
+    });
+    rhtml+=`<div class="qfb on ${ok?'ok':'no'}">${q.exp}</div></div>`;
+  });
+  document.getElementById('exam-review').innerHTML=rhtml;
+}
+
+function examReset(){
+  clearInterval(examTimerInterval);
+  document.getElementById('exam-result').classList.add('hidden');
+  document.getElementById('exam-main').classList.add('hidden');
+  document.getElementById('exam-start').classList.remove('hidden');
+}
+
+// =====================================================================
+// INIT
+// =====================================================================
+renderHome();
+renderProgressStrip();
+</script>
+</body>
+</html>
